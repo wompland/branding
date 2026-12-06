@@ -1164,7 +1164,7 @@
       },
       {
         "name": "The One Blue Rule",
-        "body": "The palette has exactly one blue, Cornflower (hue 260, `#477ED8`). At the shared L 0.60, blue hues from about 200 to 275 degrees sit 0.071 to 0.103 OKLab from WordPress cerulean or Gutenberg blue; 260 is the hue between Teal (188) and Iris (288) that clears the 0.1 gate from both (0.103), and it sits 0.074 from Iris and 0.153 from Teal. The sky and cerulean blues around 220 to 245 degrees fail the gate and stay out. Blue itself is fine; what reads as WordPress is blue together with a W. So no Womp pairs a blue field with a W-shaped glyph, a letter, or a mark in a circle, and every icon stays a picture of its own object (the master icon included). Other blues at this lightness fail the distance gate, so Cornflower is the palette's blue.",
+        "body": "The palette has exactly one blue, Cornflower (hue 260, `#477ED8`). At the shared L 0.60, blue hues from about 200 to 275 degrees sit 0.071 to 0.103 OKLab from WordPress cerulean or Gutenberg blue; 260 is the hue between Teal (188) and Iris (288) that clears the 0.1 gate from both (0.103), and it sits 0.074 from Iris and 0.153 from Teal. The sky and cerulean blues around 220 to 245 degrees fail the gate and stay out. Blue itself is fine; what reads as WordPress is blue together with a W. So no Womp pairs a blue field with a W-shaped glyph, a letter, or a mark in a circle, and every icon is a mark built from the module kit, pictorial or abstract, never a letter (the master icon included). Other blues at this lightness fail the distance gate, so Cornflower is the palette's blue.",
         "section": "Colors / The field palette"
       },
       {

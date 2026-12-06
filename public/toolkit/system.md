@@ -48,7 +48,7 @@ Below 24 px, use the favicon art: a 1 px margin instead of one module, snapped t
 
 ## One rule for every Womp
 
-A Womp's glyph is the core object of its job, built from the module kit inside the 7 × 7 field, set on one palette color with that color's pale or deep partner, and followed by its name in Archivo 600. No new design work per app: pick the object the app is about, draw it, choose a color. The theme follows from the color.
+A Womp's glyph is its own mark, pictorial or abstract and unlike any other Womp's, built from the module kit inside the 7 × 7 field, set on one palette color with that color's pale or deep partner, and followed by its name in Archivo 600. No new design work per app: draw a mark no other Womp has, choose a color. The theme follows from the color.
 
 
 

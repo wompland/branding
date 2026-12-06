@@ -1,8 +1,8 @@
-// Brand prose that the data cannot say: what each Womp's icon depicts, and brand-specific usage notes.
+// Brand prose that the data cannot say: what a Womp's icon shows or stands for, when it has a story, and brand-specific usage notes.
 // Shared by the guide pages and the markdown/llms.txt generator. Keys are brand slugs.
 
-/** What the icon is a picture of. */
-export const OBJECT_NOTES = {
+/** What the icon shows or stands for. Optional: an abstract mark needs no note. */
+export const ICON_NOTES = {
   wompland: 'A Womp: a made-up little guy.',
 };
 

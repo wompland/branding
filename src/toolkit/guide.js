@@ -6,7 +6,7 @@ import {
   DEV, palette, esc, font, lockup, tile, inlineSVG, fresh, loadBrand, loadIndex,
   renderMasthead, reapplyMode, onBrandsChanged, verdict, ratio, copyText, MIN_SIZES, CLEAR_U,
 } from './site.js';
-import { BRAND_NOTES, OBJECT_NOTES } from '../brand/notes.js';
+import { BRAND_NOTES, ICON_NOTES } from '../brand/notes.js';
 
 const main = document.getElementById('guide');
 const slug = new URLSearchParams(location.search).get('brand') || 'wompland';
@@ -29,7 +29,7 @@ function hero(b, f) {
     <div class="lede">
       <h1 id="page-title" class="h1">${esc(b.name)} brand guide</h1>
       <p class="small muted">${b.role === 'master' ? 'Master brand' : 'Womp'} · ${esc(b.colors.name)} field · ${b.glyph === 'pale' ? 'Pale' : 'Deep'} glyph · themes <code>${b.themes.light}</code> and <code>${b.themes.dark}</code></p>
-      ${OBJECT_NOTES[b.slug] ? `<p>${esc(OBJECT_NOTES[b.slug])}</p>` : ''}
+      ${ICON_NOTES[b.slug] ? `<p>${esc(ICON_NOTES[b.slug])}</p>` : ''}
       <p class="small">Working with a coding agent? Give it <a href="/brands/${b.slug}/guide.md">this guide as markdown</a>.</p>
       ${edit ? `<div class="hero-actions mt-6">${edit}</div>` : ''}
     </div>

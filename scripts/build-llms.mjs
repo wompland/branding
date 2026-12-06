@@ -15,7 +15,7 @@ import {
   brandTheme, themeColors, contrastChecks, themeName,
   LOCKUP, MIN_SIZES, CLEAR_U, TILE, FIELD_SIZE, SIZE_RANGE,
 } from '../src/brand/index.js';
-import { OBJECT_NOTES, BRAND_NOTES } from '../src/brand/notes.js';
+import { ICON_NOTES, BRAND_NOTES } from '../src/brand/notes.js';
 import { ROOT, PUBLIC_BRANDS, loadPalette, loadBrands, writeFileAtomic } from './lib/brand-store.mjs';
 import { assetPaths } from './build-brands.mjs';
 
@@ -84,7 +84,7 @@ function systemPage() {
   const mc = brandColors(master, palette);
   const womp = (b) => {
     const c = brandColors(b, palette);
-    return `- **${b.name}**: ${c.name} field, ${b.glyph} glyph. ${OBJECT_NOTES[b.slug] ?? ''} [Guide](${url(guideMd(b.slug))})`.replace(/\s+\[Guide\]/, ' [Guide]');
+    return `- **${b.name}**: ${c.name} field, ${b.glyph} glyph. ${ICON_NOTES[b.slug] ?? ''} [Guide](${url(guideMd(b.slug))})`.replace(/\s+\[Guide\]/, ' [Guide]');
   };
   return `# The WompLand brand system
 
@@ -125,7 +125,7 @@ Below 24 px, use the favicon art: a 1 px margin instead of one module, snapped t
 
 ## One rule for every Womp
 
-A Womp's glyph is the core object of its job, built from the module kit inside the ${FIELD_SIZE} × ${FIELD_SIZE} field, set on one palette color with that color's pale or deep partner, and followed by its name in Archivo 600. No new design work per app: pick the object the app is about, draw it, choose a color. The theme follows from the color.
+A Womp's glyph is its own mark, pictorial or abstract and unlike any other Womp's, built from the module kit inside the ${FIELD_SIZE} × ${FIELD_SIZE} field, set on one palette color with that color's pale or deep partner, and followed by its name in Archivo 600. No new design work per app: draw a mark no other Womp has, choose a color. The theme follows from the color.
 
 ${subs.map(womp).join('\n')}
 
@@ -197,7 +197,7 @@ function brandPage(b) {
   const css = readFileSync(resolve(PUBLIC_BRANDS, b.slug, 'daisyui-theme.css'), 'utf8').trim();
   const prim = (m) => `- **${m === 'light' ? 'Light' : 'Dark'}** (\`${themeName(b.slug, m)}\`): primary \`${t[m].primary}\`, primary-content \`${t[m].primaryContent}\``;
   const note = BRAND_NOTES[b.slug];
-  const object = OBJECT_NOTES[b.slug];
+  const object = ICON_NOTES[b.slug];
   return `# ${b.name} brand guide
 
 ${b.role === 'master' ? 'Master brand of the WompLand family.' : `A Womp, part of the [WompLand family](${url('/index.md')}).`} ${c.name} field, ${b.glyph} glyph. Themes \`${themeName(b.slug, 'light')}\` and \`${themeName(b.slug, 'dark')}\`.${object ? `\n\n**Icon.** ${object}` : ''}${note ? `\n\n**Note.** ${note}` : ''}
