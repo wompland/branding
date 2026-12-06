@@ -5,6 +5,8 @@
 //   public/usage/index.md             how to apply a brand (the public part of BRANDING.md)
 //   public/system/index.md            the brand system
 //   public/brands/<slug>/index.md     one brand's guide: files, colors, theme, contrast, install
+//   public/sitemap.xml                every HTML page (each markdown page's URL without index.md)
+//   public/robots.txt                 allows everything and names the sitemap
 // Links are absolute, rooted at SITE_URL (default https://brand.wompland.com).
 // Run after scripts/build-brands.mjs, which writes the files these pages link to.
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -299,6 +301,12 @@ ${brands.map((b) => `- [${b.name}](${url(guideMd(b.slug))}): ${b.role === 'maste
 `;
 }
 
+// ---------- Sitemap ----------
+function sitemap(paths) {
+  const entries = paths.map((p) => `  <url><loc>${url(p)}</loc></url>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+}
+
 // ---------- Write ----------
 export function buildLlms() {
   const pages = [
@@ -307,7 +315,15 @@ export function buildLlms() {
     ['system/index.md', systemPage()],
     ...brands.map((b) => [`brands/${b.slug}/index.md`, brandPage(b)]),
   ];
-  const out = [...pages, ['llms.txt', llmsTxt()], ['llms-full.txt', pages.map(([, md]) => md.trim()).join('\n\n---\n\n') + '\n']];
+  // Each markdown page sits at its HTML page's URL plus index.md, so the page list is also the sitemap.
+  const htmlPaths = pages.map(([rel]) => '/' + rel.replace(/index\.md$/, ''));
+  const out = [
+    ...pages,
+    ['llms.txt', llmsTxt()],
+    ['llms-full.txt', pages.map(([, md]) => md.trim()).join('\n\n---\n\n') + '\n'],
+    ['sitemap.xml', sitemap(htmlPaths)],
+    ['robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\n`],
+  ];
   for (const [rel, text] of out) {
     const file = resolve(PUBLIC, rel);
     mkdirSync(dirname(file), { recursive: true });
@@ -319,7 +335,7 @@ export function buildLlms() {
 if (import.meta.main) {
   try {
     const files = buildLlms();
-    console.log(`✓ llms.txt + ${files.length - 1} markdown files (${SITE})`);
+    console.log(`✓ llms.txt, sitemap.xml, robots.txt + ${files.filter((f) => f.endsWith('.md')).length} markdown files (${SITE})`);
   } catch (e) {
     console.error(`✗ ${e.message}`);
     process.exit(1);
