@@ -235,7 +235,7 @@ function paint() {
   $('brand-title').textContent = d.name;
   document.title = `${d.name} · Glyph editor · WompLand toolkit`;
   $('dirty').hidden = !dirty;
-  $('guide-link').href = `/toolkit/brand.html?brand=${d.slug}`;
+  $('guide-link').href = `/brands/${d.slug}/`;
   $('delete').hidden = d.role !== 'sub' || !S.live;
   $('delete').disabled = S.busy;
   $('revert').disabled = !dirty || S.busy || !S.live;

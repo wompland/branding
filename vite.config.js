@@ -3,6 +3,8 @@ import tailwindcss from '@tailwindcss/vite';
 import brands from './vite/brands-plugin.mjs';
 import usagePage from './vite/usage-page.mjs';
 import partials from './vite/partials.mjs';
+import brandPages from './vite/brand-pages.mjs';
+import markdownAlternates from './vite/markdown-alternates.mjs';
 import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -24,7 +26,7 @@ export default defineConfig(({ command }) => {
       .map((f) => [f.replace('.html', ''), resolve(toolkit, f)]),
   );
   return {
-    plugins: [tailwindcss(), brands(), partials(), usagePage(), stripDevOnly],
+    plugins: [tailwindcss(), brands(), brandPages(), partials(), usagePage(), stripDevOnly, markdownAlternates()],
     build: { rollupOptions: { input: { index: resolve(import.meta.dirname, 'index.html'), ...pages } } },
   };
 });

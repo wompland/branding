@@ -1,4 +1,4 @@
-// Brand guide: /toolkit/brand.html?brand=<slug>. Everything is built at runtime from
+// Brand guide: /brands/<slug>/ (vite/brand-pages.mjs serves this page there). Everything is built at runtime from
 // public/brands/<slug>/brand.json and the brand modules, so the guide always matches the saved brand.
 import { parse, converter } from 'culori';
 import { themeColors, contrastChecks, horizontalLockup, TILE } from '../brand/index.js';
@@ -8,7 +8,12 @@ import {
 } from './site.js';
 
 const main = document.getElementById('guide');
-const slug = new URLSearchParams(location.search).get('brand') || 'wompland';
+const slug = /^\/brands\/([a-z]+)\//.exec(location.pathname)?.[1];
+// The old address, /toolkit/brand.html?brand=<slug>, moves to the brand's own.
+if (!slug) {
+  const asked = new URLSearchParams(location.search).get('brand');
+  location.replace(`/brands/${/^[a-z]+$/.test(asked ?? '') ? asked : 'wompland'}/${location.hash}`);
+}
 const toOklch = converter('oklch');
 const oklch = (hex) => {
   const c = toOklch(parse(hex));
@@ -326,7 +331,7 @@ async function notFound() {
     <div class="lede">
       <h1 id="page-title" class="h1">No brand called “${esc(slug)}”</h1>
       <p>There is no brand with that name. Check the address, or pick a brand from the list.</p>
-      ${index.length ? `<ul class="nf-list mt-6">${index.map((b) => `<li><a href="/toolkit/brand.html?brand=${b.slug}">${esc(b.name)} brand guide</a></li>`).join('')}</ul>` : ''}
+      ${index.length ? `<ul class="nf-list mt-6">${index.map((b) => `<li><a href="/brands/${b.slug}/">${esc(b.name)} brand guide</a></li>`).join('')}</ul>` : ''}
       <p class="mt-6"><a class="btn btn-primary" href="/">Back to all brands</a></p>
     </div>
   </section>`;
@@ -381,8 +386,8 @@ main.addEventListener('keydown', (e) => {
   selectTab(tabs[i], true);
 });
 
-renderMasthead();
-render().catch((e) => {
+if (slug) renderMasthead();
+if (slug) render().catch((e) => {
   main.innerHTML = `<section class="opener cols"><div class="lede"><h1 class="h1">The guide could not load</h1><p role="alert">${esc(e.message)}. Run <code>npm run brands</code>, then reload.</p><p class="mt-6"><a href="/">Back to all brands</a></p></div></section>`;
   main.removeAttribute('aria-busy');
 });

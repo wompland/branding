@@ -31,7 +31,7 @@ const ratio = (n) => `${n.toFixed(2)}:1`;
 const pass = (ok) => (ok ? 'Pass' : 'FAIL');
 const table = (head, rows) => [`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n');
 const guideMd = (slug) => `/brands/${slug}/guide.md`;
-const guideHtml = (slug) => `/toolkit/brand.html?brand=${slug}`;
+const guideHtml = (slug) => `/brands/${slug}/`;
 
 const palette = loadPalette();
 const brands = loadBrands().sort((a, b) => (a.role === 'master' ? -1 : b.role === 'master' ? 1 : a.name.localeCompare(b.name)));

@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 const toneLabel = (g) => (g === 'pale' ? 'Pale glyph' : 'Deep glyph');
 let brands = [];
 
-const guideURL = (b) => `/toolkit/brand.html?brand=${b.slug}`;
+const guideURL = (b) => `/brands/${b.slug}/`;
 
 function actions(b) {
   const edit = DEV ? `<a class="btn btn-primary" href="/toolkit/edit.html?brand=${b.slug}">Edit<span class="sr-only"> ${esc(b.name)}</span></a>` : '';

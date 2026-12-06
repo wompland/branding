@@ -23,7 +23,7 @@ This regenerates every brand, then serves the toolkit at http://localhost:5173/:
 
 - the brand family and the form for creating a new Womp (`/`)
 - the editor (`/toolkit/edit.html?brand=<slug>`)
-- each brand guide (`/toolkit/brand.html?brand=<slug>`)
+- each brand guide (`/brands/<slug>/`)
 - the system guide (`/toolkit/system.html`)
 
 | Command | What it does |

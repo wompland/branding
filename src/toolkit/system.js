@@ -122,7 +122,7 @@ function womps(subs, f) {
           return `<li class="womp half">
             <div class="womp-art">${construct(b.shapes, { w: FIELD_SIZE, h: FIELD_SIZE, u: 20, field: c.field, glyph: c.glyph, pad: 1, label: `${b.name} glyph on its construction grid` })}</div>
             <div class="womp-lockup">${lockup(b, f, { unit: 5, label: `${b.name} logo` })}</div>
-            <p class="small"><b>${esc(b.name)}</b>: ${esc(c.name)} field, ${b.glyph} glyph. ${esc(b.note)} <a href="/toolkit/brand.html?brand=${b.slug}">Brand guide</a></p>
+            <p class="small"><b>${esc(b.name)}</b>: ${esc(c.name)} field, ${b.glyph} glyph. ${esc(b.note)} <a href="/brands/${b.slug}/">Brand guide</a></p>
           </li>`;
         })
         .join('')
