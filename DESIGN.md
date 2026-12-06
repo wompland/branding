@@ -223,7 +223,7 @@ Brand primaries are derived, not chosen: each is `fromField()` applied to the br
 - **Ink** (`ink`): text, 2px rules and borders, the ink button, checked tool radios on light pages; the light-mode neutral role.
 - **White** (`white`, `white-200`, `white-300`): light page ground, raised panels and hovers, disabled borders. Muted text is `white-muted`.
 - **Graphite** (`graphite`, `graphite-200`, `graphite-300`): dark page ground and its steps. Text is **paper** (`paper`), muted `graphite-muted`.
-- **Grid** (`--grid` ink or paper at 8 to 9%, `--grid-strong` at 20 to 22%): construction-grid lines and table hairlines.
+- **Grid** (`--grid` ink or paper at 8 to 9%, `--grid-strong` at 20 to 22%): editor construction-grid lines and table hairlines.
 
 ### The field palette
 
@@ -261,7 +261,7 @@ These are assignments in `brands/*.json`, editable in the toolkit, not fixed tok
 
 ## Layout
 
-**The Construction Grid Rule.** On the read pages the layout is the construction grid: an 8px unit; 4 columns with 16px gutters, 8 columns from 760px, 12 columns with 24px gutters from 1100px; sheet max 1440px. Both edges of every column are drawn faintly in `--grid` behind content, and everything starts and ends on those edges: no inset padding on grid children, and nested layouts are CSS subgrids of the page grid rather than their own column math. Sections are plates: a 3px top rule, 56px top and 80px bottom padding, the head in columns 1 to 4 and the body in 5 to 12 from 1100px, so the body is always 8 columns (4 on phones). Inside the body, pairs take 4 columns each (`.half`) and small multiples take 2 (`.quarter`); bordered boxes sit on column edges, and only their own contents are padded. Spacing is multiples of the unit.
+**The Construction Grid Rule.** On the read pages the layout is the construction grid: an 8px unit; 4 columns with 16px gutters, 8 columns from 760px, 12 columns with 24px gutters from 1100px; sheet max 1440px. The columns are not drawn, but everything starts and ends on their edges: no inset padding on grid children, and nested layouts are CSS subgrids of the page grid rather than their own column math. Sections are plates: a 3px top rule, 56px top and 80px bottom padding, the head in columns 1 to 4 and the body in 5 to 12 from 1100px, so the body is always 8 columns (4 on phones). Inside the body, pairs take 4 columns each (`.half`) and small multiples take 2 (`.quarter`); bordered boxes sit on column edges, and only their own contents are padded. Spacing is multiples of the unit.
 
 The masthead carries the WompLand horizontal lockup (32px tall), a purpose line from 1100px, the page nav, and the mode toggle, over a 3px rule. Page openers pair a display line with an in-page nav above a 2px rule.
 

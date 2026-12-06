@@ -33,24 +33,9 @@
 }
 
 /* ---------- The construction grid is the page layout ----------
-   Columns with gutters. The background draws both edges of every column, and everything
-   on the page starts and ends on those edges: section bodies are subgrids of the page grid,
+   Columns with gutters. Everything on the page starts and ends on column edges: section bodies are subgrids of the page grid,
    so cards, panels and pairs span whole columns. Body width: 8 columns from 760px, 4 below. */
 .sheet { position: relative; max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
-.sheet::before {
-  content: "";
-  position: absolute;
-  /* One gap wider than the content so every column gets an identical tile. */
-  inset: 0 calc(var(--gutter) - var(--gap)) 0 var(--gutter);
-  pointer-events: none;
-  background-image: linear-gradient(to right,
-    var(--grid) 0 1px,
-    transparent 1px calc(100% - var(--gap) - 1px),
-    var(--grid) calc(100% - var(--gap) - 1px) calc(100% - var(--gap)),
-    transparent calc(100% - var(--gap)));
-  background-size: calc(100% / var(--cols)) 100%;
-  z-index: 0;
-}
 .cols { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gap); }
 .cols > * { min-width: 0; }
 .span-all { grid-column: 1 / -1; }
