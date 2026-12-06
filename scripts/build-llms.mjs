@@ -15,7 +15,6 @@ import {
   brandTheme, themeColors, contrastChecks, themeName,
   LOCKUP, MIN_SIZES, CLEAR_U, TILE, FIELD_SIZE, SIZE_RANGE,
 } from '../src/brand/index.js';
-import { ICON_NOTES, BRAND_NOTES } from '../src/brand/notes.js';
 import { ROOT, PUBLIC_BRANDS, loadPalette, loadBrands, writeFileAtomic } from './lib/brand-store.mjs';
 import { assetPaths } from './build-brands.mjs';
 
@@ -84,7 +83,7 @@ function systemPage() {
   const mc = brandColors(master, palette);
   const womp = (b) => {
     const c = brandColors(b, palette);
-    return `- **${b.name}**: ${c.name} field, ${b.glyph} glyph. ${ICON_NOTES[b.slug] ?? ''} [Guide](${url(guideMd(b.slug))})`.replace(/\s+\[Guide\]/, ' [Guide]');
+    return `- **${b.name}**: ${c.name} field, ${b.glyph} glyph. ${b.note} [Guide](${url(guideMd(b.slug))})`.replace(/\s+\[Guide\]/, ' [Guide]');
   };
   return `# The WompLand brand system
 
@@ -196,11 +195,9 @@ function brandPage(b) {
   const failed = [...L, ...D].filter((k) => !k.pass).length;
   const css = readFileSync(resolve(PUBLIC_BRANDS, b.slug, 'daisyui-theme.css'), 'utf8').trim();
   const prim = (m) => `- **${m === 'light' ? 'Light' : 'Dark'}** (\`${themeName(b.slug, m)}\`): primary \`${t[m].primary}\`, primary-content \`${t[m].primaryContent}\``;
-  const note = BRAND_NOTES[b.slug];
-  const object = ICON_NOTES[b.slug];
   return `# ${b.name} brand guide
 
-${b.role === 'master' ? 'Master brand of the WompLand family.' : `A Womp, part of the [WompLand family](${url('/index.md')}).`} ${c.name} field, ${b.glyph} glyph. Themes \`${themeName(b.slug, 'light')}\` and \`${themeName(b.slug, 'dark')}\`.${object ? `\n\n**Icon.** ${object}` : ''}${note ? `\n\n**Note.** ${note}` : ''}
+${b.role === 'master' ? 'Master brand of the WompLand family.' : `A Womp, part of the [WompLand family](${url('/index.md')}).`} ${c.name} field, ${b.glyph} glyph. Themes \`${themeName(b.slug, 'light')}\` and \`${themeName(b.slug, 'dark')}\`.${b.note ? `\n\n${b.note}` : ''}
 
 Visual version: ${url(guideHtml(b.slug))}
 

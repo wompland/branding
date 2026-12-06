@@ -182,6 +182,9 @@
   .name-field input::placeholder { color: var(--muted); }
   .name-field span { padding: 8px 10px; background: var(--color-base-200); border-left: 2px solid var(--color-base-content); font-weight: 600; font-size: 1rem; line-height: 1.4; }
   .name-field input:disabled { cursor: not-allowed; }
+  .note-field { display: block; width: 100%; padding: 8px 10px; border: 2px solid var(--color-base-content); background: var(--color-base-100); color: inherit; font: 400 var(--t-small) / 1.45 var(--font-sans); resize: vertical; }
+  .note-field:focus-visible { outline: 3px solid var(--color-base-content); outline-offset: 2px; }
+  .note-field:disabled { cursor: not-allowed; border-style: dashed; border-color: var(--color-base-300); color: var(--muted); }
   .name-field:has(input:disabled) { border-style: dashed; border-color: var(--color-base-300); color: var(--muted); }
   .name-field:has(input:disabled) span { border-left-color: var(--color-base-300); }
 

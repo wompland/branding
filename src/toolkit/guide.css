@@ -90,8 +90,6 @@ pre.code { margin-top: 1.2em; padding: 14px 18px; background: var(--color-base-2
 .gate thead tr + tr th { border-top: 1px solid var(--grid-strong); }
 .clear-grid { align-items: start; }
 
-.brand-note { border: 2px solid var(--rule); padding: 12px 16px; margin-bottom: calc(var(--u) * 5); font-size: var(--t-small); }
-@media (min-width: 760px) { .plate-body > .brand-note { grid-column: 1 / span 6; } }
 
 /* Contrast gate: the mode tag only shows when rows reflow. */
 .gate .mode-tag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

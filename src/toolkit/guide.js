@@ -6,7 +6,6 @@ import {
   DEV, palette, esc, font, lockup, tile, inlineSVG, fresh, loadBrand, loadIndex,
   renderMasthead, reapplyMode, onBrandsChanged, verdict, ratio, copyText, MIN_SIZES, CLEAR_U,
 } from './site.js';
-import { BRAND_NOTES, ICON_NOTES } from '../brand/notes.js';
 
 const main = document.getElementById('guide');
 const slug = new URLSearchParams(location.search).get('brand') || 'wompland';
@@ -29,7 +28,7 @@ function hero(b, f) {
     <div class="lede">
       <h1 id="page-title" class="h1">${esc(b.name)} brand guide</h1>
       <p class="small muted">${b.role === 'master' ? 'Master brand' : 'Womp'} · ${esc(b.colors.name)} field · ${b.glyph === 'pale' ? 'Pale' : 'Deep'} glyph · themes <code>${b.themes.light}</code> and <code>${b.themes.dark}</code></p>
-      ${ICON_NOTES[b.slug] ? `<p>${esc(ICON_NOTES[b.slug])}</p>` : ''}
+      ${b.note ? `<p>${esc(b.note)}</p>` : ''}
       <p class="small">Working with a coding agent? Give it <a href="/brands/${b.slug}/guide.md">this guide as markdown</a>.</p>
       ${edit ? `<div class="hero-actions mt-6">${edit}</div>` : ''}
     </div>
@@ -184,12 +183,10 @@ function colors(b) {
       <tbody>${L.map((k, i) => `<tr><th scope="row">${k.label}</th><td class="r num g-min">${k.min}</td>${cell(k, 'Light')}${cell(D[i], 'Dark')}</tr>`).join('')}</tbody>
     </table>
   </div>`;
-  const note = BRAND_NOTES[b.slug];
   return plate('colors', 'Colors', [
     `The tile is the ${esc(c.name)} field with its ${b.glyph} partner as the glyph. Fields are surfaces: text on a field is only ever large (22px bold), because the glyph partner is gated at 3:1, which is AA for large text only.`,
     'Text in the brand color uses the theme primary, which is derived from the field until it reaches 4.5:1 on both page grounds.',
-  ], `${note ? `<p class="brand-note"><b>${esc(b.name)} note.</b> ${note}</p>` : ''}
-    <h3>Tile colors</h3>
+  ], `<h3>Tile colors</h3>
     <ul class="swatches subgrid mt-4">${sw('Field', c.field, 'tile background')}${sw('Pale', c.pale, b.glyph === 'pale' ? 'glyph' : 'partner')}${sw('Deep', c.deep, b.glyph === 'deep' ? 'glyph' : 'partner')}</ul>
     <h3 class="mt-10">Theme primary</h3>
     <div class="prims subgrid mt-4">${prim}</div>

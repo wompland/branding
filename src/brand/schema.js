@@ -1,7 +1,8 @@
 // Brand source schema. Isomorphic: no Node APIs.
 //
 // A brand file (brands/<slug>.json):
-//   { slug, name, role: "master"|"sub", color: <palette id>, glyph: "pale"|"deep", shapes: Shape[] }
+//   { slug, name, role: "master"|"sub", color: <palette id>, glyph: "pale"|"deep", note: string, shapes: Shape[] }
+// note: what the brand is for, one plain-text paragraph; "" when not written yet.
 // Shapes live on the 7 x 7 glyph field (x, y in 0..6, origin top-left, y down):
 //   { type: "cell", x, y }                 1 x 1 square
 //   { type: "ring", x, y, size: 2..4, rot } quarter band, 1 module thick, in a size x size box
@@ -19,8 +20,9 @@ export const ROLES = ['master', 'sub'];
 export const GLYPH_TONES = ['pale', 'deep'];
 export const MASTER = { slug: 'wompland', name: 'WompLand' };
 export const SUB_NAME = /^[a-z]+Womp$/;
+export const NOTE_MAX = 400;
 
-const BRAND_KEYS = ['slug', 'name', 'role', 'color', 'glyph', 'shapes'];
+export const BRAND_KEYS = ['slug', 'name', 'role', 'color', 'glyph', 'note', 'shapes'];
 const isInt = (n) => Number.isInteger(n);
 
 /** Errors for one shape; `at` prefixes messages. */
@@ -62,6 +64,9 @@ export function validateBrand(obj, palette, { brands } = {}) {
 
   if (typeof obj.color !== 'string' || !paletteEntry(palette, obj.color)) errors.push(`color: must be a palette id (${palette.map((e) => e.id).join(', ')})`);
   if (!GLYPH_TONES.includes(obj.glyph)) errors.push('glyph: must be "pale" or "deep"');
+  if (typeof obj.note === 'string') {
+    if (cleanNote(obj.note).length > NOTE_MAX) errors.push(`note: at most ${NOTE_MAX} characters`);
+  } else if ('note' in obj) errors.push('note: must be a string ("" for none)');
 
   if (!Array.isArray(obj.shapes)) errors.push('shapes: must be an array');
   else obj.shapes.forEach((s, i) => errors.push(...shapeErrors(s, `shapes[${i}]`)));
@@ -91,6 +96,9 @@ export function validateCollection(brands, palette) {
 const shapeKey = (s) => `${SHAPE_TYPES.indexOf(s.type)}:${s.y}:${s.x}:${s.size ?? 1}:${s.rot ?? 0}`;
 
 /** Canonical form of a valid brand: stable key order, shapes deduplicated and sorted (type, y, x). */
+/** A note as stored: one paragraph, runs of whitespace (line breaks included) collapsed to a space. */
+export const cleanNote = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+
 export function normalizeBrand(b) {
   const shapes = new Map();
   for (const s of b.shapes) {
@@ -98,7 +106,7 @@ export function normalizeBrand(b) {
     shapes.set(shapeKey(n), n);
   }
   const sorted = [...shapes.entries()].sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })).map(([, s]) => s);
-  return { slug: b.slug, name: b.name, role: b.role, color: b.color, glyph: b.glyph, shapes: sorted };
+  return { slug: b.slug, name: b.name, role: b.role, color: b.color, glyph: b.glyph, note: cleanNote(b.note), shapes: sorted };
 }
 
 /** Pretty, stable JSON for a brand file: one shape per line. */
@@ -114,5 +122,5 @@ export function formatBrand(b) {
 export function newSubBrand(name, palette, brands = []) {
   const used = new Set(brands.map((b) => b.color));
   const color = (palette.find((e) => !used.has(e.id)) ?? palette[0]).id;
-  return { slug: String(name).toLowerCase(), name, role: 'sub', color, glyph: 'pale', shapes: [] };
+  return { slug: String(name).toLowerCase(), name, role: 'sub', color, glyph: 'pale', note: '', shapes: [] };
 }

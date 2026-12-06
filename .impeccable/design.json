@@ -1139,7 +1139,7 @@
     "rules": [
       {
         "name": "The Schema Rule",
-        "body": "A brand file is `{ slug, name, role, color, glyph, shapes }` and nothing else. `role` is `master` (exactly one, named `WompLand`) or `sub` (name matches lowercase letters + `Womp`); `slug` is the lowercase name; `color` is a palette id; `glyph` is `pale` or `deep`. Shapes sit on the 7 by 7 field (x, y 0 to 6, origin top-left, y down):",
+        "body": "A brand file is `{ slug, name, role, color, glyph, note, shapes }` and nothing else. `role` is `master` (exactly one, named `WompLand`) or `sub` (name matches lowercase letters + `Womp`); `slug` is the lowercase name; `color` is a palette id; `glyph` is `pale` or `deep`. Shapes sit on the 7 by 7 field (x, y 0 to 6, origin top-left, y down):",
         "section": "Overview / Brand data"
       },
       {

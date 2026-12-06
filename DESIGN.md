@@ -177,7 +177,7 @@ The toolkit UI speaks the same language as the marks: ink on white or paper on g
 
 ### Brand data
 
-**The Schema Rule.** A brand file is `{ slug, name, role, color, glyph, shapes }` and nothing else. `role` is `master` (exactly one, named `WompLand`) or `sub` (name matches lowercase letters + `Womp`); `slug` is the lowercase name; `color` is a palette id; `glyph` is `pale` or `deep`. Shapes sit on the 7 by 7 field (x, y 0 to 6, origin top-left, y down):
+**The Schema Rule.** A brand file is `{ slug, name, role, color, glyph, note, shapes }` and nothing else. `note` is one plain-text paragraph of at most 400 characters saying what the brand is for, or "". `role` is `master` (exactly one, named `WompLand`) or `sub` (name matches lowercase letters + `Womp`); `slug` is the lowercase name; `color` is a palette id; `glyph` is `pale` or `deep`. Shapes sit on the 7 by 7 field (x, y 0 to 6, origin top-left, y down):
 - `cell` at (x, y): a 1 by 1 square.
 - `ring` at (x, y), size 2 to 4, rot: a quarter band one module thick in a size by size box.
 - `pie` at (x, y), size 1 to 4, rot: a filled quarter disc in a size by size box.

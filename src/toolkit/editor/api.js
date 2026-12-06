@@ -1,8 +1,8 @@
 // Brand data: the dev save API when it exists, the static build output otherwise.
 import bundledPalette from '../../../brands/palette.json';
+import { BRAND_KEYS } from '../../brand/schema.js';
 
-const SOURCE_KEYS = ['slug', 'name', 'role', 'color', 'glyph', 'shapes'];
-export const sourceOf = (b) => Object.fromEntries(SOURCE_KEYS.map((k) => [k, b[k]]));
+export const sourceOf = (b) => Object.fromEntries(BRAND_KEYS.map((k) => [k, b[k]]));
 
 const isJson = (res) => (res.headers.get('content-type') || '').includes('application/json');
 

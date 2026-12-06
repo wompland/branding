@@ -60,7 +60,7 @@ const S = {
 
 // ---------- state helpers ----------
 
-const snap = () => structuredClone({ color: S.draft.color, glyph: S.draft.glyph, shapes: S.draft.shapes });
+const snap = () => structuredClone({ color: S.draft.color, glyph: S.draft.glyph, note: S.draft.note, shapes: S.draft.shapes });
 const restore = (s) => Object.assign(S.draft, structuredClone(s));
 const sameSnap = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const canonical = (b) => JSON.stringify(normalizeBrand(b));
@@ -240,6 +240,9 @@ function paint() {
   $('delete').hidden = d.role !== 'sub' || !S.live;
   $('delete').disabled = S.busy;
   $('revert').disabled = !dirty || S.busy || !S.live;
+  const note = $('note');
+  note.disabled = !S.live;
+  if (document.activeElement !== note) note.value = d.note;
 
   // Tools
   for (const input of document.querySelectorAll('#tools input')) {
@@ -415,6 +418,7 @@ function revert() {
   edit((d) => {
     d.color = S.saved.color;
     d.glyph = S.saved.glyph;
+    d.note = S.saved.note;
     d.shapes = structuredClone(S.saved.shapes);
   }, `Reverted ${S.draft.name} to the saved version`);
 }
@@ -622,8 +626,29 @@ function buildControls() {
     onTone: (t) => edit((d) => (d.glyph = t), `Glyph tone ${t}`),
   });
 
+  wireNote();
   wireCanvas();
   wireKeys();
+}
+
+/** The note edits the draft as you type; each run of typing, ended by leaving the box, is one undo step. */
+function wireNote() {
+  const el = $('note');
+  let before = null; // the draft before the current run of typing
+  el.addEventListener('input', () => {
+    if (!S.live) return;
+    before ??= snap();
+    S.draft.note = el.value;
+    render();
+  });
+  el.addEventListener('change', () => {
+    if (before && !sameSnap(before, snap())) {
+      S.past.push(before);
+      S.future = [];
+      announce('Brand note changed');
+    }
+    before = null;
+  });
 }
 
 const coarse = matchMedia('(pointer: coarse)');
