@@ -26,7 +26,7 @@ function forBrand(html, b) {
   const head = [
     `<title>${esc(b.name)} brand guide · WompLand</title>`,
     ...(b.note ? [`<meta name="description" content="${esc(b.note)}">`] : []),
-    `<link rel="alternate" type="text/markdown" href="/brands/${b.slug}/guide.md" title="${esc(b.name)} brand guide (markdown)">`,
+    `<link rel="alternate" type="text/markdown" href="/brands/${b.slug}/index.md" title="${esc(b.name)} brand guide (markdown)">`,
   ].join('\n  ');
   let out = swap(html, '<title>Brand guide · WompLand</title>', head);
   out = swap(out, 'href="/brands/wompland/favicon.svg"', `href="/brands/${b.slug}/favicon.svg"`);

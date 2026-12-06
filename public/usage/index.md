@@ -1,6 +1,6 @@
 # How to apply a WompLand brand
 
-Take the generated files from the brand's guide; never redraw, recolor or re-typeset the logo. Each brand's files live under `https://brand.wompland.com/brands/<slug>/`, and its guide is `https://brand.wompland.com/brands/<slug>/guide.md`. In the examples below, replace `<slug>` and `<name>` with your brand's slug and name.
+Take the generated files from the brand's guide; never redraw, recolor or re-typeset the logo. Each brand's files live under `https://brand.wompland.com/brands/<slug>/`, and its guide is `https://brand.wompland.com/brands/<slug>/index.md`. In the examples below, replace `<slug>` and `<name>` with your brand's slug and name.
 
 **Favicons** in `<head>`:
 

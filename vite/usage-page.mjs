@@ -1,5 +1,5 @@
-// Renders public/usage.md (the public part of BRANDING.md, written by scripts/build-llms.mjs)
-// into toolkit/usage.html at serve and build time, so the page is plain HTML with no runtime
+// Renders public/usage/index.md (the public part of BRANDING.md, written by scripts/build-llms.mjs)
+// into usage/index.html at serve and build time, so the page is plain HTML with no runtime
 // fetch and always says what the markdown says. The page links the markdown as its alternate.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -14,7 +14,7 @@ const marked = new Marked({
   },
 });
 
-/** usage.md as page parts: the intro paragraph and one plate per section. */
+/** The usage markdown as page parts: the intro paragraph and one plate per section. */
 export function usageParts(md) {
   const lines = md.replace(/^# .*\n+/, '');
   const [intro, ...rest] = lines.split(/\n\n/);
@@ -32,7 +32,7 @@ export function usageParts(md) {
 }
 
 export function renderUsage(root) {
-  const { intro, sections } = usageParts(readFileSync(resolve(root, 'public/usage.md'), 'utf8'));
+  const { intro, sections } = usageParts(readFileSync(resolve(root, 'public/usage/index.md'), 'utf8'));
   return {
     intro: `<p>${intro}</p>`,
     nav: sections.map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join(''),
@@ -53,7 +53,7 @@ export default function usagePage() {
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
-        if (!ctx.filename.endsWith('/toolkit/usage.html')) return html;
+        if (!ctx.filename.endsWith('/usage/index.html')) return html;
         const u = renderUsage(root);
         return html
           .replace('<!-- usage:intro -->', u.intro)

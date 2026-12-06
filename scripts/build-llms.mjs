@@ -2,9 +2,9 @@
 //   public/llms.txt                   index (llmstxt.org format) linking every markdown page
 //   public/llms-full.txt              every markdown page in one file
 //   public/index.md                   the brand family
-//   public/usage.md                   how to apply a brand (the public part of BRANDING.md)
-//   public/toolkit/system.md          the brand system
-//   public/brands/<slug>/guide.md     one brand's guide: files, colors, theme, contrast, install
+//   public/usage/index.md             how to apply a brand (the public part of BRANDING.md)
+//   public/system/index.md            the brand system
+//   public/brands/<slug>/index.md     one brand's guide: files, colors, theme, contrast, install
 // Links are absolute, rooted at SITE_URL (default https://brand.wompland.com).
 // Run after scripts/build-brands.mjs, which writes the files these pages link to.
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -30,7 +30,7 @@ const oklch = (hex) => {
 const ratio = (n) => `${n.toFixed(2)}:1`;
 const pass = (ok) => (ok ? 'Pass' : 'FAIL');
 const table = (head, rows) => [`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n');
-const guideMd = (slug) => `/brands/${slug}/guide.md`;
+const guideMd = (slug) => `/brands/${slug}/index.md`;
 const guideHtml = (slug) => `/brands/${slug}/`;
 
 const palette = loadPalette();
@@ -70,8 +70,8 @@ ${table(['Brand', 'Role', 'Field color', 'Glyph', 'Themes'], brands.map(row))}
 
 ## More
 
-- [How to apply a brand in a project](${url('/usage.md')})
-- [The brand system: modules, lockups, palette rules, don'ts, type](${url('/toolkit/system.md')})
+- [How to apply a brand in a project](${url('/usage/index.md')})
+- [The brand system: modules, lockups, palette rules, don'ts, type](${url('/system/index.md')})
 - Machine-readable: [${url('/brands/index.json')}](${url('/brands/index.json')})
 `;
 }
@@ -258,7 +258,7 @@ The light theme is the default; the dark theme applies when the visitor prefers 
 ${css}
 \`\`\`
 
-Full setup, the logo swap for light and dark, and the usage rules: [How to apply a brand](${url('/usage.md')}).
+Full setup, the logo swap for light and dark, and the usage rules: [How to apply a brand](${url('/usage/index.md')}).
 `;
 }
 
@@ -269,7 +269,7 @@ function usagePage() {
   const body = m[1].trim().replace(/^(#+) \d+\. /gm, '$1 ');
   return `# How to apply a WompLand brand
 
-Take the generated files from the brand's guide; never redraw, recolor or re-typeset the logo. Each brand's files live under \`${url('/brands/<slug>/')}\`, and its guide is \`${url('/brands/<slug>/guide.md')}\`. In the examples below, replace \`<slug>\` and \`<name>\` with your brand's slug and name.
+Take the generated files from the brand's guide; never redraw, recolor or re-typeset the logo. Each brand's files live under \`${url('/brands/<slug>/')}\`, and its guide is \`${url('/brands/<slug>/index.md')}\`. In the examples below, replace \`<slug>\` and \`<name>\` with your brand's slug and name.
 
 ${body}
 `;
@@ -289,8 +289,8 @@ ${brands.map((b) => `- [${b.name}](${url(guideMd(b.slug))}): ${b.role === 'maste
 ## Guides
 
 - [The family](${url('/index.md')}): every brand with its color, glyph and theme names.
-- [How to apply a brand](${url('/usage.md')}): setup (Vite, Tailwind v4, DaisyUI 5, Archivo), favicons, manifest, light/dark logo swap, house style and the usage rules.
-- [The brand system](${url('/toolkit/system.md')}): the module kit, the icon's construction, the lockup spec, the sub-brand rule, the palette and its rules, don'ts and the type scale.
+- [How to apply a brand](${url('/usage/index.md')}): setup (Vite, Tailwind v4, DaisyUI 5, Archivo), favicons, manifest, light/dark logo swap, house style and the usage rules.
+- [The brand system](${url('/system/index.md')}): the module kit, the icon's construction, the lockup spec, the sub-brand rule, the palette and its rules, don'ts and the type scale.
 
 ## Optional
 
@@ -303,9 +303,9 @@ ${brands.map((b) => `- [${b.name}](${url(guideMd(b.slug))}): ${b.role === 'maste
 export function buildLlms() {
   const pages = [
     ['index.md', indexPage()],
-    ['usage.md', usagePage()],
-    ['toolkit/system.md', systemPage()],
-    ...brands.map((b) => [`brands/${b.slug}/guide.md`, brandPage(b)]),
+    ['usage/index.md', usagePage()],
+    ['system/index.md', systemPage()],
+    ...brands.map((b) => [`brands/${b.slug}/index.md`, brandPage(b)]),
   ];
   const out = [...pages, ['llms.txt', llmsTxt()], ['llms-full.txt', pages.map(([, md]) => md.trim()).join('\n\n---\n\n') + '\n']];
   for (const [rel, text] of out) {

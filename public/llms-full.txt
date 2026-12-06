@@ -8,20 +8,20 @@ Each brand's guide lists its logo files, colors, DaisyUI themes and contrast che
 
 | Brand | Role | Field color | Glyph | Themes |
 |---|---|---|---|---|
-| [WompLand](https://brand.wompland.com/brands/wompland/guide.md) | Master brand | Rose `#C5547C` | pale | `wompland-wompland-light`, `wompland-wompland-dark` |
-| [TubeWomp](https://brand.wompland.com/brands/tubewomp/guide.md) | Womp | Teal `#00948C` | pale | `wompland-tubewomp-light`, `wompland-tubewomp-dark` |
+| [WompLand](https://brand.wompland.com/brands/wompland/index.md) | Master brand | Rose `#C5547C` | pale | `wompland-wompland-light`, `wompland-wompland-dark` |
+| [TubeWomp](https://brand.wompland.com/brands/tubewomp/index.md) | Womp | Teal `#00948C` | pale | `wompland-tubewomp-light`, `wompland-tubewomp-dark` |
 
 ## More
 
-- [How to apply a brand in a project](https://brand.wompland.com/usage.md)
-- [The brand system: modules, lockups, palette rules, don'ts, type](https://brand.wompland.com/toolkit/system.md)
+- [How to apply a brand in a project](https://brand.wompland.com/usage/index.md)
+- [The brand system: modules, lockups, palette rules, don'ts, type](https://brand.wompland.com/system/index.md)
 - Machine-readable: [https://brand.wompland.com/brands/index.json](https://brand.wompland.com/brands/index.json)
 
 ---
 
 # How to apply a WompLand brand
 
-Take the generated files from the brand's guide; never redraw, recolor or re-typeset the logo. Each brand's files live under `https://brand.wompland.com/brands/<slug>/`, and its guide is `https://brand.wompland.com/brands/<slug>/guide.md`. In the examples below, replace `<slug>` and `<name>` with your brand's slug and name.
+Take the generated files from the brand's guide; never redraw, recolor or re-typeset the logo. Each brand's files live under `https://brand.wompland.com/brands/<slug>/`, and its guide is `https://brand.wompland.com/brands/<slug>/index.md`. In the examples below, replace `<slug>` and `<name>` with your brand's slug and name.
 
 **Favicons** in `<head>`:
 
@@ -232,7 +232,7 @@ Below 24 px, use the favicon art: a 1 px margin instead of one module, snapped t
 
 A Womp's glyph is its own mark, pictorial or abstract and unlike any other Womp's, built from the module kit inside the 7 × 7 field, set on one palette color with that color's pale or deep partner, and followed by its name in Archivo 600. No new design work per app: draw a mark no other Womp has, choose a color. The theme follows from the color.
 
-- **TubeWomp**: Teal field, pale glyph. Routes and transforms feeds: pull them in, filter, merge and reshape them, and pipe the results back out. A nod to Yahoo Pipes and the internet as a series of tubes. [Guide](https://brand.wompland.com/brands/tubewomp/guide.md)
+- **TubeWomp**: Teal field, pale glyph. Routes and transforms feeds: pull them in, filter, merge and reshape them, and pipe the results back out. A nod to Yahoo Pipes and the internet as a series of tubes. [Guide](https://brand.wompland.com/brands/tubewomp/index.md)
 
 ## The palette rules
 
@@ -470,7 +470,7 @@ The light theme is the default; the dark theme applies when the visitor prefers 
 .tabs > .tab:not(:hover, .tab-active, [aria-selected="true"], [aria-current]:not([aria-current="false"], [aria-current=""]), .tab-disabled, [disabled]) { color: var(--muted); }
 ```
 
-Full setup, the logo swap for light and dark, and the usage rules: [How to apply a brand](https://brand.wompland.com/usage.md).
+Full setup, the logo swap for light and dark, and the usage rules: [How to apply a brand](https://brand.wompland.com/usage/index.md).
 
 ---
 
@@ -655,4 +655,4 @@ The light theme is the default; the dark theme applies when the visitor prefers 
 .tabs > .tab:not(:hover, .tab-active, [aria-selected="true"], [aria-current]:not([aria-current="false"], [aria-current=""]), .tab-disabled, [disabled]) { color: var(--muted); }
 ```
 
-Full setup, the logo swap for light and dark, and the usage rules: [How to apply a brand](https://brand.wompland.com/usage.md).
+Full setup, the logo swap for light and dark, and the usage rules: [How to apply a brand](https://brand.wompland.com/usage/index.md).

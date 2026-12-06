@@ -8,11 +8,11 @@ Each brand's guide lists its logo files, colors, DaisyUI themes and contrast che
 
 | Brand | Role | Field color | Glyph | Themes |
 |---|---|---|---|---|
-| [WompLand](https://brand.wompland.com/brands/wompland/guide.md) | Master brand | Rose `#C5547C` | pale | `wompland-wompland-light`, `wompland-wompland-dark` |
-| [TubeWomp](https://brand.wompland.com/brands/tubewomp/guide.md) | Womp | Teal `#00948C` | pale | `wompland-tubewomp-light`, `wompland-tubewomp-dark` |
+| [WompLand](https://brand.wompland.com/brands/wompland/index.md) | Master brand | Rose `#C5547C` | pale | `wompland-wompland-light`, `wompland-wompland-dark` |
+| [TubeWomp](https://brand.wompland.com/brands/tubewomp/index.md) | Womp | Teal `#00948C` | pale | `wompland-tubewomp-light`, `wompland-tubewomp-dark` |
 
 ## More
 
-- [How to apply a brand in a project](https://brand.wompland.com/usage.md)
-- [The brand system: modules, lockups, palette rules, don'ts, type](https://brand.wompland.com/toolkit/system.md)
+- [How to apply a brand in a project](https://brand.wompland.com/usage/index.md)
+- [The brand system: modules, lockups, palette rules, don'ts, type](https://brand.wompland.com/system/index.md)
 - Machine-readable: [https://brand.wompland.com/brands/index.json](https://brand.wompland.com/brands/index.json)

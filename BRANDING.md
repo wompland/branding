@@ -41,7 +41,7 @@ The names in the SVGs are outlined paths, so logos need no font installed.
 
 Copy the files you need into the project's static folder (e.g. `public/`). Re-copy after the brand changes here; or, in a monorepo-ish setup, have the project's build copy from `~/code/wompland/branding/public/brands/<slug>/`.
 
-<!-- public:start (from here to public:end, this file is published as /usage.md by scripts/build-llms.mjs; keep it free of local paths) -->
+<!-- public:start (from here to public:end, this file is published as /usage/index.md by scripts/build-llms.mjs; keep it free of local paths) -->
 **Favicons** in `<head>`:
 
 ```html

@@ -1,10 +1,10 @@
-# WompLand brand guide
+# TubeWomp brand guide
 
-Master brand of the WompLand family. Rose field, pale glyph. Themes `wompland-wompland-light` and `wompland-wompland-dark`.
+A Womp, part of the [WompLand family](https://brand.wompland.com/index.md). Teal field, pale glyph. Themes `wompland-tubewomp-light` and `wompland-tubewomp-dark`.
 
-The family itself: the umbrella site, shared docs and anything that speaks for all the Womps. The icon is a Womp, a made-up little guy.
+Routes and transforms feeds: pull them in, filter, merge and reshape them, and pipe the results back out. A nod to Yahoo Pipes and the internet as a series of tubes.
 
-Visual version: https://brand.wompland.com/brands/wompland/
+Visual version: https://brand.wompland.com/brands/tubewomp/
 
 ## Logo files
 
@@ -12,20 +12,20 @@ Every file is generated from the brand data. The names in the SVGs are outlined 
 
 | File | Use | URL |
 |---|---|---|
-| Horizontal lockup | Main logo for light grounds. Site headers. | https://brand.wompland.com/brands/wompland/horizontal.svg |
-| Horizontal lockup, reverse | For dark grounds; the name switches to paper, the tile is identical. | https://brand.wompland.com/brands/wompland/horizontal-reverse.svg |
-| Stacked lockup | Tile centred over the name, for square-ish spaces on light grounds. | https://brand.wompland.com/brands/wompland/stacked.svg |
-| Stacked lockup, reverse | For dark grounds. | https://brand.wompland.com/brands/wompland/stacked-reverse.svg |
-| Mark | The icon tile alone, 72 × 72, scales freely. Avatars, app icons in UI. | https://brand.wompland.com/brands/wompland/mark.svg |
-| Favicon art (SVG) | Tuned for 16–32 px. | https://brand.wompland.com/brands/wompland/favicon.svg |
-| favicon.ico | 16 and 32 px inside, for old browsers. | https://brand.wompland.com/brands/wompland/favicon.ico |
-| PNG 16 | 16 × 16, favicon art. | https://brand.wompland.com/brands/wompland/icon-16.png |
-| PNG 32 | 32 × 32, favicon art. | https://brand.wompland.com/brands/wompland/icon-32.png |
-| Apple touch icon | 180 × 180. | https://brand.wompland.com/brands/wompland/apple-touch-icon.png |
-| PNG 192 | 192 × 192, web app manifest. | https://brand.wompland.com/brands/wompland/icon-192.png |
-| PNG 512 | 512 × 512, web app manifest. | https://brand.wompland.com/brands/wompland/icon-512.png |
-| DaisyUI themes | Light and dark theme blocks. | https://brand.wompland.com/brands/wompland/daisyui-theme.css |
-| Brand data | Source, colors, theme tokens and asset paths (JSON). | https://brand.wompland.com/brands/wompland/brand.json |
+| Horizontal lockup | Main logo for light grounds. Site headers. | https://brand.wompland.com/brands/tubewomp/horizontal.svg |
+| Horizontal lockup, reverse | For dark grounds; the name switches to paper, the tile is identical. | https://brand.wompland.com/brands/tubewomp/horizontal-reverse.svg |
+| Stacked lockup | Tile centred over the name, for square-ish spaces on light grounds. | https://brand.wompland.com/brands/tubewomp/stacked.svg |
+| Stacked lockup, reverse | For dark grounds. | https://brand.wompland.com/brands/tubewomp/stacked-reverse.svg |
+| Mark | The icon tile alone, 72 × 72, scales freely. Avatars, app icons in UI. | https://brand.wompland.com/brands/tubewomp/mark.svg |
+| Favicon art (SVG) | Tuned for 16–32 px. | https://brand.wompland.com/brands/tubewomp/favicon.svg |
+| favicon.ico | 16 and 32 px inside, for old browsers. | https://brand.wompland.com/brands/tubewomp/favicon.ico |
+| PNG 16 | 16 × 16, favicon art. | https://brand.wompland.com/brands/tubewomp/icon-16.png |
+| PNG 32 | 32 × 32, favicon art. | https://brand.wompland.com/brands/tubewomp/icon-32.png |
+| Apple touch icon | 180 × 180. | https://brand.wompland.com/brands/tubewomp/apple-touch-icon.png |
+| PNG 192 | 192 × 192, web app manifest. | https://brand.wompland.com/brands/tubewomp/icon-192.png |
+| PNG 512 | 512 × 512, web app manifest. | https://brand.wompland.com/brands/tubewomp/icon-512.png |
+| DaisyUI themes | Light and dark theme blocks. | https://brand.wompland.com/brands/tubewomp/daisyui-theme.css |
+| Brand data | Source, colors, theme tokens and asset paths (JSON). | https://brand.wompland.com/brands/tubewomp/brand.json |
 
 ## On light and dark
 
@@ -35,18 +35,18 @@ Every file is generated from the brand data. The names in the SVGs are outlined 
 
 ## Colors
 
-The tile is the Rose field with its pale partner as the glyph. Fields are surfaces: text on a field is only ever large (22px bold), because the glyph partner is gated at 3:1, which is AA for large text only. Text in the brand color uses the theme primary, which is derived from the field until it reaches 4.5:1 on both page grounds.
+The tile is the Teal field with its pale partner as the glyph. Fields are surfaces: text on a field is only ever large (22px bold), because the glyph partner is gated at 3:1, which is AA for large text only. Text in the brand color uses the theme primary, which is derived from the field until it reaches 4.5:1 on both page grounds.
 
 | Role | Hex | OKLCH |
 |---|---|---|
-| Field (tile background) | `#C5547C` | oklch(60.1% 0.149 0.5) |
-| Pale (glyph) | `#FFE7EE` | oklch(94.9% 0.028 358.0) |
-| Deep (partner) | `#431827` | oklch(28.0% 0.069 0.7) |
+| Field (tile background) | `#00948C` | oklch(60.1% 0.104 188.1) |
+| Pale (glyph) | `#D5F7F3` | oklch(95.1% 0.036 187.9) |
+| Deep (partner) | `#00302D` | oklch(27.9% 0.048 188.2) |
 
 Theme primary:
 
-- **Light** (`wompland-wompland-light`): primary `#B4456D`, primary-content `#FFFFFF`
-- **Dark** (`wompland-wompland-dark`): primary `#DD6A91`, primary-content `#141414`
+- **Light** (`wompland-tubewomp-light`): primary `#007973`, primary-content `#FFFFFF`
+- **Dark** (`wompland-tubewomp-dark`): primary `#1E9F97`, primary-content `#141414`
 
 ### Contrast gate
 
@@ -59,7 +59,7 @@ All 42 checks pass, light and dark. Body text 7:1, muted text and every color on
 | base-content on base300 | 7 | 14.21:1 Pass | 10.87:1 Pass |
 | muted on base100 | 4.5 | 7.45:1 Pass | 6.86:1 Pass |
 | muted on base200 | 4.5 | 6.65:1 Pass | 6.16:1 Pass |
-| primary-content on primary | 4.5 | 5.23:1 Pass | 5.74:1 Pass |
+| primary-content on primary | 4.5 | 5.27:1 Pass | 5.67:1 Pass |
 | secondary-content on secondary | 4.5 | 18.42:1 Pass | 15.59:1 Pass |
 | accent-content on accent | 4.5 | 5.26:1 Pass | 10.04:1 Pass |
 | neutral-content on neutral | 4.5 | 18.42:1 Pass | 15.59:1 Pass |
@@ -67,8 +67,8 @@ All 42 checks pass, light and dark. Body text 7:1, muted text and every color on
 | success-content on success | 4.5 | 6.53:1 Pass | 8.61:1 Pass |
 | warning-content on warning | 4.5 | 5.26:1 Pass | 10.04:1 Pass |
 | error-content on error | 4.5 | 6.54:1 Pass | 7.28:1 Pass |
-| primary on base100 | 4.5 | 5.23:1 Pass | 5.20:1 Pass |
-| primary on base200 | 4.5 | 4.67:1 Pass | 4.67:1 Pass |
+| primary on base100 | 4.5 | 5.27:1 Pass | 5.13:1 Pass |
+| primary on base200 | 4.5 | 4.71:1 Pass | 4.61:1 Pass |
 | secondary on base-100 | 3 | 18.42:1 Pass | 14.12:1 Pass |
 | accent on base-100 | 3 | 5.26:1 Pass | 9.09:1 Pass |
 | info on base-100 | 3 | 9.11:1 Pass | 9.29:1 Pass |
@@ -86,7 +86,7 @@ Copy the files into the project's static folder, then add the favicons to `<head
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ```
 
-Save [`daisyui-theme.css`](https://brand.wompland.com/brands/wompland/daisyui-theme.css) next to the main stylesheet and import it after DaisyUI (Tailwind v4 + DaisyUI 5):
+Save [`daisyui-theme.css`](https://brand.wompland.com/brands/tubewomp/daisyui-theme.css) next to the main stylesheet and import it after DaisyUI (Tailwind v4 + DaisyUI 5):
 
 ```css
 @import "tailwindcss";
@@ -94,13 +94,13 @@ Save [`daisyui-theme.css`](https://brand.wompland.com/brands/wompland/daisyui-th
 @import "./daisyui-theme.css";
 ```
 
-The light theme is the default; the dark theme applies when the visitor prefers dark. Set `data-theme="wompland-wompland-dark"` on `<html>` to force it. Or paste the theme blocks directly:
+The light theme is the default; the dark theme applies when the visitor prefers dark. Set `data-theme="wompland-tubewomp-dark"` on `<html>` to force it. Or paste the theme blocks directly:
 
 ```css
-/* WompLand DaisyUI themes, generated from brands/wompland.json. Import this file (or paste all of it) after @plugin "daisyui". */
+/* TubeWomp DaisyUI themes, generated from brands/tubewomp.json. Import this file (or paste all of it) after @plugin "daisyui". */
 
 @plugin "daisyui/theme" {
-  name: "wompland-wompland-light";
+  name: "wompland-tubewomp-light";
   default: true;
   prefersdark: false;
   color-scheme: light;
@@ -108,7 +108,7 @@ The light theme is the default; the dark theme applies when the visitor prefers 
   --color-base-200: #F3F2EE;
   --color-base-300: #E4E2DB;
   --color-base-content: #141414;
-  --color-primary: #B4456D;
+  --color-primary: #007973;
   --color-primary-content: #FFFFFF;
   --color-secondary: #141414;
   --color-secondary-content: #FFFFFF;
@@ -133,12 +133,12 @@ The light theme is the default; the dark theme applies when the visitor prefers 
   --border: 2px;
   --depth: 0;
   --noise: 0;
-  --field: #C5547C;
-  --field-glyph: #FFE7EE;
+  --field: #00948C;
+  --field-glyph: #D5F7F3;
 }
 
 @plugin "daisyui/theme" {
-  name: "wompland-wompland-dark";
+  name: "wompland-tubewomp-dark";
   default: false;
   prefersdark: true;
   color-scheme: dark;
@@ -146,7 +146,7 @@ The light theme is the default; the dark theme applies when the visitor prefers 
   --color-base-200: #25272A;
   --color-base-300: #303236;
   --color-base-content: #EEECE6;
-  --color-primary: #DD6A91;
+  --color-primary: #1E9F97;
   --color-primary-content: #141414;
   --color-secondary: #EEECE6;
   --color-secondary-content: #141414;
@@ -171,12 +171,12 @@ The light theme is the default; the dark theme applies when the visitor prefers 
   --border: 2px;
   --depth: 0;
   --noise: 0;
-  --field: #C5547C;
-  --field-glyph: #FFE7EE;
+  --field: #00948C;
+  --field-glyph: #D5F7F3;
 }
 
 /* Inactive tabs use the theme's muted color so they pass 4.5:1. */
 .tabs > .tab:not(:hover, .tab-active, [aria-selected="true"], [aria-current]:not([aria-current="false"], [aria-current=""]), .tab-disabled, [disabled]) { color: var(--muted); }
 ```
 
-Full setup, the logo swap for light and dark, and the usage rules: [How to apply a brand](https://brand.wompland.com/usage.md).
+Full setup, the logo swap for light and dark, and the usage rules: [How to apply a brand](https://brand.wompland.com/usage/index.md).

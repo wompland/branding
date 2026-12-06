@@ -1,10 +1,12 @@
-// Build gate: every HTML page in dist/ links its markdown version with
-// <link rel="alternate" type="text/markdown" href="...">, and that file is in dist/.
+// Build gate, after https://llmstxt.org/: every HTML page in dist/ links its markdown version with
+// <link rel="alternate" type="text/markdown" href="..."> and the site's llms.txt with
+// <link rel="describedby" href="/llms.txt">, and both files are in dist/.
 // Runs after every other closeBundle hook (brand-pages writes the brand guides there).
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 
 const ALTERNATE = /<link\b(?=[^>]*\brel="alternate")(?=[^>]*\btype="text\/markdown")[^>]*\bhref="([^"]+)"/;
+const DESCRIBEDBY = /<link\b(?=[^>]*\brel="describedby")[^>]*\bhref="([^"]+)"/;
 
 function htmlFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -27,12 +29,18 @@ export default function markdownAlternates() {
       handler() {
         const problems = htmlFiles(outDir).flatMap((file) => {
           const page = '/' + relative(outDir, file);
-          const href = ALTERNATE.exec(readFileSync(file, 'utf8'))?.[1];
-          if (!href) return [`${page}: no <link rel="alternate" type="text/markdown">`];
-          if (!href.startsWith('/') || !existsSync(resolve(outDir, href.slice(1)))) return [`${page}: markdown alternate ${href} is not in the build`];
-          return [];
+          const html = readFileSync(file, 'utf8');
+          const inBuild = (href) => href.startsWith('/') && existsSync(resolve(outDir, href.slice(1)));
+          const out = [];
+          const md = ALTERNATE.exec(html)?.[1];
+          if (!md) out.push(`${page}: no <link rel="alternate" type="text/markdown">`);
+          else if (!inBuild(md)) out.push(`${page}: markdown alternate ${md} is not in the build`);
+          const llms = DESCRIBEDBY.exec(html)?.[1];
+          if (llms !== '/llms.txt') out.push(`${page}: no <link rel="describedby" href="/llms.txt">`);
+          else if (!inBuild(llms)) out.push(`${page}: /llms.txt is not in the build`);
+          return out;
         });
-        if (problems.length) throw new Error(`Every page needs its markdown version:\n  ${problems.join('\n  ')}`);
+        if (problems.length) throw new Error(`Every page needs its markdown and llms.txt links:\n  ${problems.join('\n  ')}`);
       },
     },
   };

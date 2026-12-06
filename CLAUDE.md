@@ -8,7 +8,7 @@ This repo is the source of truth for the WompLand brand family and the local too
 
 ## Commands
 
-- `npm run dev`: regenerates brands and themes, then serves the toolkit at http://localhost:5173/ (home, editor at `/toolkit/edit.html?brand=<slug>`, brand guides at `/brands/<slug>/`, system guide at `/toolkit/system.html`).
+- `npm run dev`: regenerates brands and themes, then serves the toolkit at http://localhost:5173/ (home, editor at `/toolkit/edit.html?brand=<slug>`, brand guides at `/brands/<slug>/`, system guide at `/system/`, how to apply at `/usage/`).
 - `npm run build`: same generation, then a static, read-only `dist/`.
 - `npm run brands`: regenerate `public/brands/` from `brands/*.json`, then the markdown pages and `llms.txt` (`scripts/build-llms.mjs`; absolute links use `SITE_URL`, default https://brand.wompland.com).
 - `npm run themes`: rebuild `src/themes/wompland.css` and run the contrast gate (fails the build on any miss).
@@ -26,10 +26,10 @@ It is served as static files: the server's clone at `/srv/brand.wompland.com` ru
 - `brands/palette.json` is generated: edit `SPEC` in `scripts/palette.mjs`, then run `node scripts/palette.mjs --write`.
 - `src/brand/` is the isomorphic core (schema, palette gates, geometry, text outlining, lockups, theme tokens). The browser pages and the Node generator import the same code; keep it free of Node APIs.
 - `scripts/build-brands.mjs` writes `public/brands/<slug>/` (SVG, PNG, ICO, `daisyui-theme.css`, `brand.json`) and `public/brands/index.json`. Generated: never edit by hand.
-- `scripts/build-llms.mjs` writes the plain-text site for readers without JavaScript: `public/llms.txt`, `llms-full.txt`, `index.md`, `usage.md`, `toolkit/system.md` and `brands/<slug>/guide.md`, each linked from its HTML page with `<link rel="alternate" type="text/markdown">`. `usage.md` is the part of `BRANDING.md` between the `public:start` / `public:end` markers, so keep that part free of local paths; `vite/usage-page.mjs` renders it into the HTML page `toolkit/usage.html` at serve and build time. `system.md` mirrors `toolkit/system.html`'s copy: change both together.
+- `scripts/build-llms.mjs` writes the plain-text site for readers without JavaScript: `public/llms.txt`, `llms-full.txt`, and each page's markdown at the page's URL plus `index.md` (`index.md`, `usage/index.md`, `system/index.md`, `brands/<slug>/index.md`), each linked from its HTML page with `<link rel="alternate" type="text/markdown">`. The usage markdown is the part of `BRANDING.md` between the `public:start` / `public:end` markers, so keep that part free of local paths; `vite/usage-page.mjs` renders it into the HTML page `usage/index.html` at serve and build time. `system/index.md` mirrors `system/index.html`'s copy: change both together.
 - `vite/brand-pages.mjs` serves each brand guide at `/brands/<slug>/` from the one template `toolkit/brand.html` (dev middleware; at build, a copy per brand in `dist/brands/<slug>/index.html` with the brand's title, note and favicon in the head). The old `/toolkit/brand.html?brand=<slug>` redirects (in the page in dev, a 301 in `deploy/Caddyfile` in production), and the built template is not shipped.
 - `vite/brands-plugin.mjs` is the dev-only save API (`/__brands`) the editor uses; it validates, writes atomically, regenerates and fires the `wompland:brands` HMR event.
-- Pages: `index.html`, `toolkit/*.html`, scripts and CSS in `src/toolkit/`. Read pages share `base.css` + `sheet.css`, plus the masthead and footer: `<!-- partial:masthead current="/path" -->` and `<!-- partial:footer -->` are replaced with `src/partials/*.html` (`vite/partials.mjs`); `current` marks the nav link for that page's section.
+- Pages: `index.html`, `system/index.html`, `usage/index.html`, the guide template `toolkit/brand.html` and the editor `toolkit/edit.html`; scripts and CSS in `src/toolkit/`. Read pages share `base.css` + `sheet.css`, plus the masthead and footer: `<!-- partial:masthead current="/path" -->` and `<!-- partial:footer -->` are replaced with `src/partials/*.html` (`vite/partials.mjs`); `current` marks the nav link for that page's section.
 - `archive/` holds the retired identity explorations; see `archive/README.md`. Not part of the build.
 
 ## Rules when changing things
@@ -38,7 +38,7 @@ It is served as static files: the server's clone at `/srv/brand.wompland.com` ru
 - The contrast gate is the bar: WCAG 2.2 AA, body text 7:1. A change that fails `npm run themes` or `npm run palette` is not done.
 - Blue is fine; blue plus a W is not (it reads as WordPress). No Womp gets a W, a letter or a circled mark on a blue tile. The palette's blue is Cornflower (hue 260), because other blues at its lightness fail the WordPress distance gate (`DESIGN.md`, "The One Blue Rule").
 - The master mark is an icon, like every Womp, not a letter.
-- Every public HTML page links its markdown version with `<link rel="alternate" type="text/markdown" href="...">`, and `npm run build` fails if a page lacks one or links a file not in `dist/` (`vite/markdown-alternates.mjs`). A new page needs its markdown in `scripts/build-llms.mjs`.
+- Every public HTML page links its markdown version with `<link rel="alternate" type="text/markdown" href="...">` and the site's `llms.txt` with `<link rel="describedby" href="/llms.txt">` (as https://llmstxt.org/ recommends), and `npm run build` fails if a page lacks either or links a file not in `dist/` (`vite/markdown-alternates.mjs`). A new page needs its markdown in `scripts/build-llms.mjs`.
 - Read-page layout follows the construction grid (`DESIGN.md`, "The Construction Grid Rule"): content starts and ends on column edges, and nested layouts are subgrids (`.subgrid`, `.half`, `.quarter`) rather than their own column math.
 - Leave `brands/` holding only real brands; delete any test brand you create.
 - If you change what a brand ships or the rules for using it, update `BRANDING.md` to match.

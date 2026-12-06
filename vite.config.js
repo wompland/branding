@@ -27,6 +27,15 @@ export default defineConfig(({ command }) => {
   );
   return {
     plugins: [tailwindcss(), brands(), brandPages(), partials(), usagePage(), stripDevOnly, markdownAlternates()],
-    build: { rollupOptions: { input: { index: resolve(import.meta.dirname, 'index.html'), ...pages } } },
+    build: {
+      rollupOptions: {
+        input: {
+          index: resolve(import.meta.dirname, 'index.html'),
+          system: resolve(import.meta.dirname, 'system/index.html'),
+          usage: resolve(import.meta.dirname, 'usage/index.html'),
+          ...pages,
+        },
+      },
+    },
   };
 });
