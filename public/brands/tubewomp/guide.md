@@ -2,6 +2,8 @@
 
 A Womp, part of the [WompLand family](https://brand.wompland.com/index.md). Teal field, pale glyph. Themes `wompland-tubewomp-light` and `wompland-tubewomp-dark`.
 
+Routes and transforms feeds: pull them in, filter, merge and reshape them, and pipe the results back out. A nod to Yahoo Pipes and the internet as a series of tubes.
+
 Visual version: https://brand.wompland.com/toolkit/brand.html?brand=tubewomp
 
 ## Logo files

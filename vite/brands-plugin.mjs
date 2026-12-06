@@ -11,7 +11,6 @@
 import { execFile } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 
 const run = promisify(execFile);
@@ -58,8 +57,9 @@ export default function brandsPlugin() {
     apply: 'serve',
     configureServer(server) {
       const root = server.config.root;
-      // Loaded at request time from disk (not bundled into the config), so the plugin uses the same modules as the scripts.
-      const load = (rel) => import(pathToFileURL(resolve(root, rel)).href);
+      // Loaded at request time through Vite's module graph, so the plugin uses the same modules as the scripts
+      // and picks up edits to them (and to what they import) without a server restart.
+      const load = (rel) => server.ssrLoadModule(`/${rel}`);
       const regenerate = async (...brandArgs) => {
         await run(process.execPath, [resolve(root, 'scripts/build-brands.mjs'), ...brandArgs], { cwd: root });
         await run(process.execPath, [resolve(root, 'scripts/build-llms.mjs')], { cwd: root });

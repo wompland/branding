@@ -4,7 +4,7 @@
   "role": "sub",
   "color": "teal",
   "glyph": "pale",
-  "note": "",
+  "note": "Routes and transforms feeds: pull them in, filter, merge and reshape them, and pipe the results back out. A nod to Yahoo Pipes and the internet as a series of tubes.",
   "shapes": [
     { "type": "cell", "x": 0, "y": 0 },
     { "type": "cell", "x": 1, "y": 0 },
