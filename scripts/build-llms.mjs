@@ -19,8 +19,8 @@ import {
 } from '../src/brand/index.js';
 import { ROOT, PUBLIC_BRANDS, loadPalette, loadBrands, writeFileAtomic } from './lib/brand-store.mjs';
 import { assetPaths } from './build-brands.mjs';
+import { SITE } from './lib/site.mjs';
 
-const SITE = (process.env.SITE_URL || 'https://brand.wompland.com').replace(/\/+$/, '');
 const url = (path) => `${SITE}${path}`;
 const PUBLIC = resolve(ROOT, 'public');
 

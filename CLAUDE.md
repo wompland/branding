@@ -18,7 +18,7 @@ This repo is the source of truth for the WompLand brand family and the local too
 
 `npm run build` produces the read-only guide: no editor page (`toolkit/edit.html` is left out of the build), no save API, and no markup between `<!-- dev-only -->` and `<!-- /dev-only -->` (the New Womp form and editing copy; stripped in `vite.config.js`). Wrap any new editing-only markup in those markers.
 
-It is served as static files: the server's clone at `/srv/brand.wompland.com` runs `git pull && npm ci && npm run build`, and Caddy serves `dist/` with the block in `deploy/Caddyfile`. `SITE_URL` (default https://brand.wompland.com) sets the absolute links in the markdown. Redeploy after brand changes: commit, push, then run that line on the server (`ssh wompland01web`).
+It is served as static files: the server's clone at `/srv/brand.wompland.com` runs `git pull && npm ci && npm run build`, and Caddy serves `dist/` with the block in `deploy/Caddyfile`. `SITE_URL` (default https://brand.wompland.com, defined in `scripts/lib/site.mjs`) sets the absolute links in the markdown, sitemap and robots.txt, and replaces `%SITE_URL%` in HTML pages (the home page's JSON-LD). Redeploy after brand changes: commit, push, then run that line on the server (`ssh wompland01web`).
 
 ## How it fits together
 
