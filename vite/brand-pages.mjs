@@ -5,6 +5,7 @@
 // itself is removed from dist/.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { SITE } from '../scripts/lib/site.mjs';
 
 const TEMPLATE = 'toolkit/brand.html';
 const GUIDE = /^\/brands\/([a-z]+)\/(?:index\.html)?(?:[?#].*)?$/;
@@ -30,6 +31,14 @@ function forBrand(html, b) {
   ].join('\n  ');
   let out = swap(html, '<title>Brand guide · WompLand</title>', head);
   out = swap(out, 'href="/brands/wompland/favicon.svg"', `href="/brands/${b.slug}/favicon.svg"`);
+  // What a reader without JavaScript gets, such as an agent whose fetch tool keeps only the body text:
+  // the brand's name and note, and absolute links to the same guide as markdown and data. guide.js replaces it.
+  const base = `${SITE}/brands/${b.slug}`;
+  out = swap(out, '<p class="muted">Loading the brand guide…</p>', [
+    `<h1 class="h1">${esc(b.name)} brand guide</h1>`,
+    ...(b.note ? [`<p>${esc(b.note)}</p>`] : []),
+    `<p class="muted">Loading the brand guide… Agents and scripts can read <a href="${base}/index.md">this guide as markdown</a>, the brand's <a href="${base}/brand.json">brand.json</a>, or <a href="${SITE}/llms.txt">llms.txt</a> for every brand.</p>`,
+  ].join(''));
   return swap(out, '<body data-brand="wompland">', `<body data-brand="${b.slug}">`);
 }
 
