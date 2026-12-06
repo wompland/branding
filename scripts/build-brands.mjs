@@ -1,7 +1,7 @@
 // Generates every brand's assets from brands/*.json into public/brands/<slug>/, plus public/brands/index.json,
 // and copies the Archivo 600 woff to public/fonts/ for in-browser outlining.
 //   node scripts/build-brands.mjs            all brands (prunes folders of deleted brands)
-//   node scripts/build-brands.mjs blogwomp   one brand (index.json is still rewritten for all)
+//   node scripts/build-brands.mjs <slug>     one brand (index.json is still rewritten for all)
 // Exits non-zero if the palette or any brand fails validation.
 import { mkdirSync, readFileSync, readdirSync, copyFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';

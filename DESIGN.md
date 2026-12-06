@@ -217,7 +217,7 @@ In development, `vite/brands-plugin.mjs` serves a save API: `GET /__brands`, `GE
 Ink and white, or paper and graphite, with color arriving only through brand tiles.
 
 ### Primary
-Brand primaries are derived, not chosen: each is `fromField()` applied to the brand's palette field. With the current data they are #B4456D / #DD6A91 (WompLand), #B94834 / #E16C56 (blogWomp), #007973 / #1E9F97 (wikiWomp) and #346AC2 / #578FEB (riverWomp), light / dark. They change when a brand's color changes.
+Brand primaries are derived, not chosen: each is `fromField()` applied to the brand's palette field. With the current data WompLand's is #B4456D / #DD6A91, light / dark. They change when a brand's color changes.
 
 ### Neutral
 - **Ink** (`ink`): text, 2px rules and borders, the ink button, checked tool radios on light pages; the light-mode neutral role.
@@ -231,13 +231,10 @@ Twelve fields, each with a pale and a deep glyph partner (`<id>-field`, `<id>-pa
 
 **The Palette Gate Rule.** `src/brand/palette.js` gates every entry: field at 3:1 or more against white and against graphite; pale and deep each at 3:1 or more on the field (WCAG 1.4.11); field lightness in OKLCH 0.56 to 0.62; pale and deep within 12 degrees of the field's hue; OKLab distance 0.1 or more from WordPress cerulean (#21759B), Gutenberg blue (#3858E9) and Shopify lime (#95BF47); and 0.045 or more between any two fields. `npm run palette` fails on any miss.
 
-**The One Blue Rule.** The palette has exactly one blue, Cornflower (hue 260, `#477ED8`). At the shared L 0.60, blue hues from about 200 to 275 degrees sit 0.071 to 0.103 OKLab from WordPress cerulean or Gutenberg blue; 260 is the hue between Teal (188) and Iris (288) that clears the 0.1 gate from both (0.103), and it sits 0.074 from Iris and 0.153 from Teal. The sky and cerulean blues around 220 to 245 degrees fail the gate and stay out. Blue itself is fine; what reads as WordPress is blue together with a W. So no Womp pairs a blue field with a W-shaped glyph, a letter, or a mark in a circle, and every icon stays a picture of its own object (the master icon included). riverWomp is the blue Womp: a river is not a blog, and its icon is not a letter, so it reads as its own thing. Other blues at this lightness fail the distance gate, so Cornflower is the palette's blue.
+**The One Blue Rule.** The palette has exactly one blue, Cornflower (hue 260, `#477ED8`). At the shared L 0.60, blue hues from about 200 to 275 degrees sit 0.071 to 0.103 OKLab from WordPress cerulean or Gutenberg blue; 260 is the hue between Teal (188) and Iris (288) that clears the 0.1 gate from both (0.103), and it sits 0.074 from Iris and 0.153 from Teal. The sky and cerulean blues around 220 to 245 degrees fail the gate and stay out. Blue itself is fine; what reads as WordPress is blue together with a W. So no Womp pairs a blue field with a W-shaped glyph, a letter, or a mark in a circle, and every icon stays a picture of its own object (the master icon included). Other blues at this lightness fail the distance gate, so Cornflower is the palette's blue.
 
 ### Current brands (user-editable data)
 - **WompLand** (master): rose field, pale glyph. The icon is a Womp, a made-up little guy.
-- **blogWomp**: vermilion field, pale glyph.
-- **wikiWomp**: teal field, pale glyph.
-- **riverWomp**: cornflower field, pale glyph.
 
 These are assignments in `brands/*.json`, editable in the toolkit, not fixed tokens.
 

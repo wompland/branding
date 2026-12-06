@@ -1,5 +1,5 @@
 // Generates DaisyUI v5 theme CSS from src/tokens/wompland.mjs (built from brands/*.json) and fails on WCAG contrast misses.
-// Theme names: wompland-<brand slug>-<mode>, e.g. wompland-blogwomp-dark (the master is wompland-wompland-<mode>).
+// Theme names: wompland-<brand slug>-<mode>, e.g. wompland-<slug>-dark (the master is wompland-wompland-<mode>).
 //
 // Contrast policy: see contrastChecks() in src/brand/theme.js (PRODUCT.md: WCAG 2.2 AA + AAA body text).
 //   tokens.checks / brands.<b>.checks add identity-specific pairs, each with its own minimum.

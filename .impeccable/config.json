@@ -101,6 +101,15 @@
         ],
         "createdAt": "2026-11-21T16:23:16.893Z",
         "reason": "model triage: DaisyUI derived button border (#0000 transparent / fill mix at depth 0), no authored value; documented in DESIGN.md shared notes"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/toolkit/guide.css"
+        ],
+        "createdAt": "2026-12-06T15:26:34.344Z",
+        "reason": "Claude triage: the flagged border-left rules are column-group dividers in the contrast-gate table (.gate), not an accent bar on a rounded box; predates this session"
       }
     ]
   }

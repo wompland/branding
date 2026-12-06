@@ -239,70 +239,11 @@ function themes(b) {
 }
 
 // ---------- In an app ----------
-const ICON_RSS = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 3a14 14 0 0 1 14 14M3 9a8 8 0 0 1 8 8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="3" height="3" fill="currentColor"/></svg>';
-
 function appbar(b, f, links) {
   return `<div class="fieldbar"></div>
     <div class="appbar">
       <a href="#app" aria-label="${esc(b.name)} home (sample)">${lockup(b, f, { unit: 4, label: null })}</a>
       <nav aria-label="${esc(b.name)} sample navigation"><ul>${links.map((l, i) => `<li><a href="#app"${i === 0 ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>
-    </div>`;
-}
-
-function blogScreen(b, f) {
-  return `${appbar(b, f, ['Posts', 'Notes', 'Archive', 'About'])}
-    <div class="post">
-      <article>
-        <h3 class="title">Webmentions, explained to myself a year ago</h3>
-        <p class="byline"><span>By Sam Example</span><time datetime="2026-11-14" class="num">14 Nov 2026</time><span>6 minute read</span></p>
-        <div class="body">
-          <p>A year ago I thought comments needed a database, a spam filter and a plugin I would never update. It turns out the web already has a way for one site to tell another "I wrote about you", and it fits in a single line of HTML.</p>
-          <figure class="pull"><blockquote>Replies live on the replier's site. You keep a copy; they keep the original.</blockquote></figure>
-          <p>Advertising an endpoint is the whole setup on the receiving side. ${esc(b.name)} adds this to every page for you:</p>
-          <pre class="code"><code>&lt;link rel="webmention" href="https://example.net/webmention"&gt;</code></pre>
-          <p>Because every mention points at a real page you can visit, spam is easier to spot. See the <a href="#app">longer guide on sending mentions</a> if you want to try it.</p>
-        </div>
-        <div class="tags" aria-label="Tags"><a class="badge badge-outline" href="#app">indieweb</a><a class="badge badge-outline" href="#app">webmentions</a></div>
-      </article>
-      <aside class="follow" aria-label="Follow this blog (sample)">
-        <p class="h3 font-bold">Follow this blog</p>
-        <a class="btn btn-primary w-full" href="#app">${ICON_RSS}RSS feed</a>
-        <label class="field-label" for="fedi">Follow from the fediverse</label>
-        <input id="fedi" class="input w-full" type="text" placeholder="@you@your.server" autocomplete="off">
-        <button class="btn btn-outline btn-primary" type="button">Follow</button>
-      </aside>
-    </div>`;
-}
-
-function wikiScreen(b, f) {
-  return `${appbar(b, f, ['Pages', 'Recent changes', 'Search'])}
-    <div class="wiki">
-      <nav class="tree" aria-label="Page tree (sample)">
-        <p class="cap muted">Home server</p>
-        <ul class="mt-2">
-          <li><a href="#app">Start here</a></li>
-          <li><a href="#app">Hardware</a><ul><li><a href="#app">The closet box</a></li><li><a href="#app">Power and UPS</a></li></ul></li>
-          <li><a href="#app">Services</a><ul><li><a href="#app" aria-current="page">Backups</a></li><li><a href="#app">DNS</a></li></ul></li>
-          <li><a href="#app">Incidents</a></li>
-        </ul>
-      </nav>
-      <div class="wbody">
-        <p class="crumbs small muted">Home server / Services / Backups</p>
-        <h3 class="h1 wtitle">Backups</h3>
-        <div class="wiki-article">
-          <div class="doc">
-            <p>Everything on the closet box is backed up twice: once to a USB disk every night, once to a friend's server every week. If you are here because something broke, go to <a class="wlink" href="#app">Restoring</a>.</p>
-            <h4>What gets copied</h4>
-            <ul><li>The <a class="wlink" href="#app">blogWomp data folder</a>, posts and uploads.</li><li>This wiki's database, exported as plain Markdown first.</li></ul>
-            <h4>Restoring</h4>
-            <p>Stop the app first, then copy the folder back. The <a class="wlink new" href="#app">restore drill</a> page does not exist yet; dashed links mark pages someone still needs to write.</p>
-          </div>
-          <aside class="infobox" aria-label="Backup facts (sample)">
-            <p class="ihead">At a glance</p>
-            <dl class="num"><dt>Nightly</dt><dd>03:10, USB disk</dd><dt>Weekly</dt><dd>Sun 04:00, offsite</dd><dt>Kept</dt><dd>14 nightly, 8 weekly</dd></dl>
-          </aside>
-        </div>
-      </div>
     </div>`;
 }
 
@@ -325,12 +266,10 @@ function genericScreen(b, f) {
 }
 
 function app(b, f) {
-  const screen = b.slug === 'blogwomp' ? blogScreen : b.slug === 'wikiwomp' ? wikiScreen : genericScreen;
-  const what = b.slug === 'blogwomp' ? 'A post page.' : b.slug === 'wikiwomp' ? 'An article with its page tree.' : 'A generic app shell.';
   return plate('app', 'In an app', [
-    `${what} The field appears once, as a band; everything you read stays ink on the ground. Follows the page's light or dark mode.`,
+    `A generic app shell. The field appears once, as a band; everything you read stays ink on the ground. Follows the page's light or dark mode.`,
     '<span class="sample-note">Sample content</span>',
-  ], `<div class="screen" data-brand="${b.slug}">${screen(b, f)}</div>`);
+  ], `<div class="screen" data-brand="${b.slug}">${genericScreen(b, f)}</div>`);
 }
 
 // ---------- Install ----------

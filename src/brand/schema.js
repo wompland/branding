@@ -57,7 +57,7 @@ export function validateBrand(obj, palette, { brands } = {}) {
   if (!ROLES.includes(obj.role)) errors.push(`role: must be "master" or "sub"`);
   if (typeof obj.name !== 'string') errors.push('name: must be a string');
   else if (obj.role === 'master' && obj.name !== MASTER.name) errors.push(`name: the master brand is named "${MASTER.name}"`);
-  else if (obj.role === 'sub' && !SUB_NAME.test(obj.name)) errors.push('name: a sub-brand name is lowercase letters followed by "Womp", e.g. blogWomp');
+  else if (obj.role === 'sub' && !SUB_NAME.test(obj.name)) errors.push('name: a sub-brand name is lowercase letters followed by "Womp" (<job>Womp)');
   if (typeof obj.name === 'string' && obj.slug !== obj.name.toLowerCase()) errors.push(`slug: must be the lowercase name ("${obj.name.toLowerCase()}")`);
 
   if (typeof obj.color !== 'string' || !paletteEntry(palette, obj.color)) errors.push(`color: must be a palette id (${palette.map((e) => e.id).join(', ')})`);

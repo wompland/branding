@@ -1,6 +1,6 @@
 # WompLand brands
 
-WompLand is a family of small, self-hosted publishing apps. The master brand is WompLand; each app is a "Womp" named `<job>Womp` (blogWomp, wikiWomp, …). Every brand is an icon built from three modules (a square cell, a quarter ring and a filled quarter circle) on a 7 × 7 field inside a 9 × 9 tile, on one color from a shared palette, beside its name in Archivo 600.
+WompLand is a family of small, self-hosted publishing apps. The master brand is WompLand; each app is a "Womp" named `<job>Womp`. Every brand is an icon built from three modules (a square cell, a quarter ring and a filled quarter circle) on a 7 × 7 field inside a 9 × 9 tile, on one color from a shared palette, beside its name in Archivo 600.
 
 Each brand's guide lists its logo files, colors, DaisyUI themes and contrast checks. Every file is generated from the brand's data.
 

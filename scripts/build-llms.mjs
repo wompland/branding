@@ -40,7 +40,7 @@ const master = brands.find((b) => b.role === 'master');
 const subs = brands.filter((b) => b.role !== 'master');
 const usedBy = (id) => brands.filter((b) => b.color === id).map((b) => b.name);
 
-const SUMMARY = `WompLand is a family of small, self-hosted publishing apps. The master brand is WompLand; each app is a "Womp" named \`<job>Womp\` (blogWomp, wikiWomp, …). Every brand is an icon built from three modules (a square cell, a quarter ring and a filled quarter circle) on a 7 × 7 field inside a 9 × 9 tile, on one color from a shared palette, beside its name in Archivo 600.`;
+const SUMMARY = `WompLand is a family of small, self-hosted publishing apps. The master brand is WompLand; each app is a "Womp" named \`<job>Womp\`. Every brand is an icon built from three modules (a square cell, a quarter ring and a filled quarter circle) on a 7 × 7 field inside a 9 × 9 tile, on one color from a shared palette, beside its name in Archivo 600.`;
 
 // ---------- Pages ----------
 
@@ -272,7 +272,7 @@ function usagePage() {
   const body = m[1].trim().replace(/^(#+) \d+\. /gm, '$1 ');
   return `# How to apply a WompLand brand
 
-Take the generated files from the brand's guide; never redraw, recolor or re-typeset the logo. Each brand's files live under \`${url('/brands/<slug>/')}\` (for example ${url('/brands/blogwomp/horizontal.svg')}), and its guide is \`${url('/brands/<slug>/guide.md')}\`. The examples below use blogWomp; swap in the slug of your brand.
+Take the generated files from the brand's guide; never redraw, recolor or re-typeset the logo. Each brand's files live under \`${url('/brands/<slug>/')}\`, and its guide is \`${url('/brands/<slug>/guide.md')}\`. In the examples below, replace \`<slug>\` and \`<name>\` with your brand's slug and name.
 
 ${body}
 `;

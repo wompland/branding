@@ -1019,27 +1019,6 @@
           "role": "master",
           "color": "rose",
           "glyph": "pale"
-        },
-        {
-          "slug": "blogwomp",
-          "name": "blogWomp",
-          "role": "sub",
-          "color": "vermilion",
-          "glyph": "pale"
-        },
-        {
-          "slug": "wikiwomp",
-          "name": "wikiWomp",
-          "role": "sub",
-          "color": "teal",
-          "glyph": "pale"
-        },
-        {
-          "slug": "riverwomp",
-          "name": "riverWomp",
-          "role": "sub",
-          "color": "cornflower",
-          "glyph": "pale"
         }
       ],
       "note": "Brand assignments are user-editable data in brands/*.json, not fixed tokens."
