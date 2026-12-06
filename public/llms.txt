@@ -7,6 +7,7 @@ Every logo, icon and theme below is generated from each brand's data. Use the fi
 ## Brands
 
 - [WompLand](https://brand.wompland.com/brands/wompland/guide.md): master brand, Rose field, pale glyph. Logo files, colors, DaisyUI themes, contrast checks and install snippets.
+- [tubeWomp](https://brand.wompland.com/brands/tubewomp/guide.md): Womp, Teal field, pale glyph. Logo files, colors, DaisyUI themes, contrast checks and install snippets.
 
 ## Guides
 

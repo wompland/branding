@@ -50,7 +50,7 @@ Below 24 px, use the favicon art: a 1 px margin instead of one module, snapped t
 
 A Womp's glyph is its own mark, pictorial or abstract and unlike any other Womp's, built from the module kit inside the 7 × 7 field, set on one palette color with that color's pale or deep partner, and followed by its name in Archivo 600. No new design work per app: draw a mark no other Womp has, choose a color. The theme follows from the color.
 
-
+- **tubeWomp**: Teal field, pale glyph. [Guide](https://brand.wompland.com/brands/tubewomp/guide.md)
 
 ## The palette rules
 
@@ -72,7 +72,7 @@ Take a brand's colors from its theme, not from this table: the theme primary is 
 | Olive | `#888500` | `#F0F1D6` | `#2C2B00` | 3.89:1 | 4.29:1 | 3.38:1 | 3.72:1 | Unused |
 | Fern | `#43963C` | `#E2F5DF` | `#11310E` | 3.71:1 | 4.50:1 | 3.24:1 | 3.86:1 | Unused |
 | Jade | `#009867` | `#DBF6E7` | `#00321F` | 3.69:1 | 4.52:1 | 3.23:1 | 3.85:1 | Unused |
-| Teal | `#00948C` | `#D5F7F3` | `#00302D` | 3.74:1 | 4.46:1 | 3.28:1 | 3.84:1 | Unused |
+| Teal | `#00948C` | `#D5F7F3` | `#00302D` | 3.74:1 | 4.46:1 | 3.28:1 | 3.84:1 | tubeWomp |
 | Cornflower | `#477ED8` | `#E5EFFF` | `#13284B` | 4.00:1 | 4.17:1 | 3.46:1 | 3.66:1 | Unused |
 | Iris | `#7E6ED3` | `#EDECFF` | `#282249` | 4.15:1 | 4.02:1 | 3.57:1 | 3.57:1 | Unused |
 | Violet | `#A061BE` | `#F7E8FF` | `#351D41` | 4.24:1 | 3.93:1 | 3.63:1 | 3.53:1 | Unused |

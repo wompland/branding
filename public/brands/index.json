@@ -30,6 +30,37 @@
         "theme": "/brands/wompland/daisyui-theme.css",
         "brand": "/brands/wompland/brand.json"
       }
+    },
+    {
+      "slug": "tubewomp",
+      "name": "tubeWomp",
+      "role": "sub",
+      "color": "teal",
+      "glyph": "pale",
+      "colors": {
+        "id": "teal",
+        "name": "Teal",
+        "field": "#00948C",
+        "pale": "#D5F7F3",
+        "deep": "#00302D",
+        "glyph": "#D5F7F3"
+      },
+      "assets": {
+        "mark": "/brands/tubewomp/mark.svg",
+        "horizontal": "/brands/tubewomp/horizontal.svg",
+        "horizontalReverse": "/brands/tubewomp/horizontal-reverse.svg",
+        "stacked": "/brands/tubewomp/stacked.svg",
+        "stackedReverse": "/brands/tubewomp/stacked-reverse.svg",
+        "favicon": "/brands/tubewomp/favicon.svg",
+        "faviconIco": "/brands/tubewomp/favicon.ico",
+        "png16": "/brands/tubewomp/icon-16.png",
+        "png32": "/brands/tubewomp/icon-32.png",
+        "appleTouch": "/brands/tubewomp/apple-touch-icon.png",
+        "png192": "/brands/tubewomp/icon-192.png",
+        "png512": "/brands/tubewomp/icon-512.png",
+        "theme": "/brands/tubewomp/daisyui-theme.css",
+        "brand": "/brands/tubewomp/brand.json"
+      }
     }
   ]
 }
