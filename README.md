@@ -1,6 +1,6 @@
 # WompLand branding
 
-The brand family for [WompLand](https://brand.wompland.com), a set of small publishing apps (the `<job>Womp` family), and the local toolkit that edits it.
+The brand family for [WompLand](https://brand.wompland.com), a set of small publishing apps (the `<Job>Womp` family), and the local toolkit that edits it.
 
 Every brand's mark is an icon built from three module shapes (cells, quarter rings and filled quarter circles) on a colored tile, beside the name in Archivo. The toolkit turns each brand's JSON into SVG logos, PNG and ICO icons, and a DaisyUI light and dark theme that passes WCAG 2.2 AA.
 

@@ -1,6 +1,6 @@
 // WompLand glyph editor: one brand at a time, edited as a draft and saved through the dev API.
 import '../shared/mode.js';
-import { SIZE_RANGE, FIELD_SIZE, tileSVG, validateBrand, normalizeBrand } from '../brand/index.js';
+import { SIZE_RANGE, FIELD_SIZE, tileSVG, validateBrand, normalizeBrand, JOB_WORD, subName } from '../brand/index.js';
 import { loadAll, saveBrand, createBrand, deleteBrand, sourceOf } from './editor/api.js';
 import { drawCanvas, pointerToField, inField } from './editor/canvas.js';
 import { buildInspector, updateInspector } from './editor/inspector.js';
@@ -24,7 +24,6 @@ import {
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
-const JOB = /^[a-z]+$/;
 
 const TOOLS = [
   { id: 'cell', label: 'Cell', key: 'C' },
@@ -430,8 +429,8 @@ function bustHeader() {
 
 function jobProblem(job) {
   if (!job) return 'Type a job word, for example list.';
-  if (!JOB.test(job)) return 'Use lowercase letters a to z only, with no spaces, digits or capitals.';
-  if (S.brands.some((b) => b.slug === `${job}womp`)) return `${job}Womp already exists. Pick another job word.`;
+  if (!JOB_WORD.test(job)) return 'Use letters a to z only, with no spaces or digits.';
+  if (S.brands.some((b) => b.slug === subName(job).toLowerCase())) return `${subName(job)} already exists. Pick another job word.`;
   return null;
 }
 
@@ -448,10 +447,10 @@ async function create(e) {
     input.focus();
     return;
   }
-  if (!(await settle(`creating ${job}Womp`))) return;
+  if (!(await settle(`creating ${subName(job)}`))) return;
   S.busy = 'create';
   $('create').disabled = true;
-  const res = await createBrand(`${job}Womp`);
+  const res = await createBrand(subName(job));
   S.busy = false;
   $('create').disabled = false;
   if (!res.ok) {
@@ -468,7 +467,7 @@ async function create(e) {
 
 function updateJobPreview() {
   const job = $('job').value.trim();
-  $('job-preview').textContent = `${job || 'list'}Womp`;
+  $('job-preview').textContent = subName(JOB_WORD.test(job) ? job : 'list');
   $('job-error').hidden = true;
   $('job').removeAttribute('aria-invalid');
 }
@@ -482,14 +481,14 @@ async function rename() {
       `The new name gets a new file and new generated assets, and ${old.name}'s files are removed. Links to /brands/${old.slug}/ will stop working.`,
       ...(dirty ? ['Your unsaved changes are saved under the new name.'] : []),
     ],
-    input: { initial: old.slug.replace(/womp$/, ''), validate: (j) => (j === old.slug.replace(/womp$/, '') ? 'That is the current name. Type a different job word.' : jobProblem(j)) },
+    input: { initial: old.slug.replace(/womp$/, ''), validate: (j) => (j.toLowerCase() === old.slug.replace(/womp$/, '') ? 'That is the current name. Type a different job word.' : jobProblem(j)) },
     actions: [
       { value: 'cancel', label: 'Cancel' },
       { value: 'rename', label: 'Rename', kind: 'primary' },
     ],
   });
   if (value !== 'rename') return;
-  const name = `${text}Womp`;
+  const name = subName(text);
   S.busy = 'rename';
   render();
   const fail = (errors, lead) => {

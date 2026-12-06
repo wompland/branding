@@ -4,7 +4,7 @@
 //   GET    /__brands         -> 200 { ok, palette, brands }          every brand source + the palette
 //   GET    /__brands/:slug   -> 200 { ok, brand }                    one brand source
 //   PUT    /__brands/:slug   -> 200 { ok, brand }                    body: brand source; returns the new public/brands/<slug>/brand.json
-//   POST   /__brands         -> 201 { ok, brand }                    body: { name: "listWomp" }; creates a sub-brand
+//   POST   /__brands         -> 201 { ok, brand }                    body: { name: "ListWomp" }; creates a sub-brand
 //   DELETE /__brands/:slug   -> 200 { ok, slug }                     sub-brands only
 // Errors: { ok: false, errors: string[] } with 400 (invalid), 404 (unknown slug), 405, or 500 (regeneration failed).
 // After every successful write the server sends the HMR custom event "wompland:brands" with { action, slug }.
@@ -122,7 +122,7 @@ export default function brandsPlugin() {
             if (slug) throw new HttpError(405, ['POST goes to /__brands']);
             const body = await readJson(req);
             const name = body?.name;
-            if (typeof name !== 'string') throw new HttpError(400, ['name: required, e.g. { "name": "listWomp" }']);
+            if (typeof name !== 'string') throw new HttpError(400, ['name: required, e.g. { "name": "ListWomp" }']);
             if (brands.some((b) => b.slug === name.toLowerCase())) throw new HttpError(400, [`name: "${name}" already exists`]);
             return [201, { ok: true, brand: await commit(check(schema.newSubBrand(name, palette, brands)), 'create') }];
           }

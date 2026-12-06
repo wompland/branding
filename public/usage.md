@@ -135,7 +135,7 @@ btn.addEventListener('click', () => {
 sync();
 ```
 
-**The name in running text** is written exactly as the brand's `name`: camelCase: `<job>Womp`, `WompLand`. Never `<Job>womp`, `<Job>Womp`, `<job> womp`.
+**The name in running text** is written exactly as the brand's `name`: two capitalized words run together, `<Job>Womp` and `WompLand`. Never `<job>Womp`, `<Job>womp`, `<Job> Womp`.
 
 ## Rules
 

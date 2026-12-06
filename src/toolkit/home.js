@@ -1,5 +1,5 @@
 // Home: the brand family and the New Womp form (dev only).
-import { newSubBrand, SUB_NAME } from '../brand/index.js';
+import { newSubBrand, JOB_WORD, subName } from '../brand/index.js';
 import { DEV, palette, esc, font, lockup, loadAllBrands, renderMasthead, reapplyMode, onBrandsChanged, gateDevOnly } from './site.js';
 
 const $ = (id) => document.getElementById(id);
@@ -57,9 +57,8 @@ const err = $('job-error');
 
 function jobProblem(job) {
   if (!job) return 'Type a job word, for example list.';
-  if (!/^[a-z]+$/.test(job)) return 'Use lowercase letters a to z only, with no spaces or digits.';
-  const name = `${job}Womp`;
-  if (!SUB_NAME.test(name)) return 'Use lowercase letters a to z only.';
+  if (!JOB_WORD.test(job)) return 'Use letters a to z only, with no spaces or digits.';
+  const name = subName(job);
   if (brands.some((b) => b.slug === name.toLowerCase())) return `${name} already exists. Pick another job word, or edit ${name} from the list above.`;
   return '';
 }
@@ -67,7 +66,7 @@ function jobProblem(job) {
 async function updatePreview() {
   if (!DEV) return;
   const job = input.value.trim() || 'list';
-  const name = `${/^[a-z]+$/.test(job) ? job : 'list'}Womp`;
+  const name = subName(JOB_WORD.test(job) ? job : 'list');
   const draft = newSubBrand(name, palette, brands);
   const f = await font();
   $('new-preview').innerHTML = lockup(draft, f, { unit: 6, label: `${name} logo preview with an empty glyph` });
@@ -98,12 +97,12 @@ if (DEV) {
     btn.setAttribute('aria-busy', 'true');
     btn.textContent = 'Creating…';
     try {
-      const res = await fetch('/__brands', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: `${job}Womp` }) });
+      const res = await fetch('/__brands', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: subName(job) }) });
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ok) throw new Error((body.errors ?? [`The server answered ${res.status}.`]).join(' '));
       location.href = `/toolkit/edit.html?brand=${body.brand.slug}`;
     } catch (x) {
-      err.textContent = `Could not create ${job}Womp: ${x.message} Check that npm run dev is running, then try again.`;
+      err.textContent = `Could not create ${subName(job)}: ${x.message} Check that npm run dev is running, then try again.`;
       btn.disabled = false;
       btn.removeAttribute('aria-busy');
       btn.textContent = 'Create and open in editor';

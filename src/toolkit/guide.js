@@ -245,7 +245,7 @@ function appbar(b, f, links) {
 }
 
 function genericScreen(b, f) {
-  const job = b.role === 'master' ? 'app' : b.name.replace(/Womp$/, '') || 'item';
+  const job = b.role === 'master' ? 'app' : b.slug.replace(/womp$/, '') || 'item';
   const rows = [['Getting started', 'Published', '18 Nov 2026'], ['Notes from the weekend', 'Draft', '16 Nov 2026'], ['A small change log', 'Published', '9 Nov 2026']];
   return `${appbar(b, f, ['Dashboard', `${job[0].toUpperCase()}${job.slice(1)}s`, 'Settings'])}
     <div class="shell">

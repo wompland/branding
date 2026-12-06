@@ -1,6 +1,6 @@
 # WompLand brands
 
-WompLand is a family of small, self-hosted publishing apps. The master brand is WompLand; each app is a "Womp" named `<job>Womp`. Every brand is an icon built from three modules (a square cell, a quarter ring and a filled quarter circle) on a 7 × 7 field inside a 9 × 9 tile, on one color from a shared palette, beside its name in Archivo 600.
+WompLand is a family of small, self-hosted publishing apps. The master brand is WompLand; each app is a "Womp" named `<Job>Womp`. Every brand is an icon built from three modules (a square cell, a quarter ring and a filled quarter circle) on a 7 × 7 field inside a 9 × 9 tile, on one color from a shared palette, beside its name in Archivo 600.
 
 Each brand's guide lists its logo files, colors, DaisyUI themes and contrast checks. Every file is generated from the brand's data.
 
@@ -9,7 +9,7 @@ Each brand's guide lists its logo files, colors, DaisyUI themes and contrast che
 | Brand | Role | Field color | Glyph | Themes |
 |---|---|---|---|---|
 | [WompLand](https://brand.wompland.com/brands/wompland/guide.md) | Master brand | Rose `#C5547C` | pale | `wompland-wompland-light`, `wompland-wompland-dark` |
-| [tubeWomp](https://brand.wompland.com/brands/tubewomp/guide.md) | Womp | Teal `#00948C` | pale | `wompland-tubewomp-light`, `wompland-tubewomp-dark` |
+| [TubeWomp](https://brand.wompland.com/brands/tubewomp/guide.md) | Womp | Teal `#00948C` | pale | `wompland-tubewomp-light`, `wompland-tubewomp-dark` |
 
 ## More
 
@@ -156,7 +156,7 @@ btn.addEventListener('click', () => {
 sync();
 ```
 
-**The name in running text** is written exactly as the brand's `name`: camelCase: `<job>Womp`, `WompLand`. Never `<Job>womp`, `<Job>Womp`, `<job> womp`.
+**The name in running text** is written exactly as the brand's `name`: two capitalized words run together, `<Job>Womp` and `WompLand`. Never `<job>Womp`, `<Job>womp`, `<Job> Womp`.
 
 ## Rules
 
@@ -182,7 +182,7 @@ These come from the brand system; they are the ones most often broken.
 
 # The WompLand brand system
 
-WompLand is a family of small, self-hosted publishing apps. The master brand is WompLand; each app is a "Womp" named `<job>Womp`. Every brand is an icon built from three modules (a square cell, a quarter ring and a filled quarter circle) on a 7 × 7 field inside a 9 × 9 tile, on one color from a shared palette, beside its name in Archivo 600.
+WompLand is a family of small, self-hosted publishing apps. The master brand is WompLand; each app is a "Womp" named `<Job>Womp`. Every brand is an icon built from three modules (a square cell, a quarter ring and a filled quarter circle) on a 7 × 7 field inside a 9 × 9 tile, on one color from a shared palette, beside its name in Archivo 600.
 
 ## The module kit
 
@@ -214,7 +214,7 @@ A lockup is the tile plus the name in Archivo 600, measured in modules of the ti
 
 - **Horizontal**: the name starts 3u from the tile; its caps are 5u tall and centred on the tile.
 - **Stacked**: the tile is centred over the name, 2u from the tile to the cap top.
-- Tracking -0.01em. Names are camelCase as written (`<job>` + Womp), and outlined in every logo file, so no file depends on the font.
+- Tracking -0.01em. Names are two capitalized words run together (`<Job>` + Womp), and outlined in every logo file, so no file depends on the font.
 - The tile never changes between grounds; only the name switches from ink (light grounds) to paper (dark grounds, the `-reverse` files).
 - **Clear space**: 2u on every side.
 - **Minimum sizes**:
@@ -232,7 +232,7 @@ Below 24 px, use the favicon art: a 1 px margin instead of one module, snapped t
 
 A Womp's glyph is its own mark, pictorial or abstract and unlike any other Womp's, built from the module kit inside the 7 × 7 field, set on one palette color with that color's pale or deep partner, and followed by its name in Archivo 600. No new design work per app: draw a mark no other Womp has, choose a color. The theme follows from the color.
 
-- **tubeWomp**: Teal field, pale glyph. Routes and transforms feeds: pull them in, filter, merge and reshape them, and pipe the results back out. A nod to Yahoo Pipes and the internet as a series of tubes. [Guide](https://brand.wompland.com/brands/tubewomp/guide.md)
+- **TubeWomp**: Teal field, pale glyph. Routes and transforms feeds: pull them in, filter, merge and reshape them, and pipe the results back out. A nod to Yahoo Pipes and the internet as a series of tubes. [Guide](https://brand.wompland.com/brands/tubewomp/guide.md)
 
 ## The palette rules
 
@@ -254,7 +254,7 @@ Take a brand's colors from its theme, not from this table: the theme primary is 
 | Olive | `#888500` | `#F0F1D6` | `#2C2B00` | 3.89:1 | 4.29:1 | 3.38:1 | 3.72:1 | Unused |
 | Fern | `#43963C` | `#E2F5DF` | `#11310E` | 3.71:1 | 4.50:1 | 3.24:1 | 3.86:1 | Unused |
 | Jade | `#009867` | `#DBF6E7` | `#00321F` | 3.69:1 | 4.52:1 | 3.23:1 | 3.85:1 | Unused |
-| Teal | `#00948C` | `#D5F7F3` | `#00302D` | 3.74:1 | 4.46:1 | 3.28:1 | 3.84:1 | tubeWomp |
+| Teal | `#00948C` | `#D5F7F3` | `#00302D` | 3.74:1 | 4.46:1 | 3.28:1 | 3.84:1 | TubeWomp |
 | Cornflower | `#477ED8` | `#E5EFFF` | `#13284B` | 4.00:1 | 4.17:1 | 3.46:1 | 3.66:1 | Unused |
 | Iris | `#7E6ED3` | `#EDECFF` | `#282249` | 4.15:1 | 4.02:1 | 3.57:1 | 3.57:1 | Unused |
 | Violet | `#A061BE` | `#F7E8FF` | `#351D41` | 4.24:1 | 3.93:1 | 3.63:1 | 3.53:1 | Unused |
@@ -474,7 +474,7 @@ Full setup, the logo swap for light and dark, and the usage rules: [How to apply
 
 ---
 
-# tubeWomp brand guide
+# TubeWomp brand guide
 
 A Womp, part of the [WompLand family](https://brand.wompland.com/index.md). Teal field, pale glyph. Themes `wompland-tubewomp-light` and `wompland-tubewomp-dark`.
 
@@ -573,7 +573,7 @@ Save [`daisyui-theme.css`](https://brand.wompland.com/brands/tubewomp/daisyui-th
 The light theme is the default; the dark theme applies when the visitor prefers dark. Set `data-theme="wompland-tubewomp-dark"` on `<html>` to force it. Or paste the theme blocks directly:
 
 ```css
-/* tubeWomp DaisyUI themes, generated from brands/tubewomp.json. Import this file (or paste all of it) after @plugin "daisyui". */
+/* TubeWomp DaisyUI themes, generated from brands/tubewomp.json. Import this file (or paste all of it) after @plugin "daisyui". */
 
 @plugin "daisyui/theme" {
   name: "wompland-tubewomp-light";

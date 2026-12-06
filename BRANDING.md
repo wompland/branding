@@ -1,6 +1,6 @@
 # Using WompLand branding in a project
 
-This folder is the source of truth for the WompLand brand family: the master brand **WompLand** and its apps, the Womps (`<job>Womp`). Read this file when you are working in *another* project and need to apply one of these brands. Don't copy the brand into your project by hand-redrawing, re-coloring or re-typesetting anything; take the generated files from here.
+This folder is the source of truth for the WompLand brand family: the master brand **WompLand** and its apps, the Womps (`<Job>Womp`). Read this file when you are working in *another* project and need to apply one of these brands. Don't copy the brand into your project by hand-redrawing, re-coloring or re-typesetting anything; take the generated files from here.
 
 Folder: `~/code/wompland/branding` (this file's directory). Paths below are relative to it.
 
@@ -13,7 +13,7 @@ Folder: `~/code/wompland/branding` (this file's directory). Paths below are rela
 | The editable source (shapes, palette color, glyph tone, brand note) | `brands/<slug>.json` |
 | The color collection | `brands/palette.json` |
 
-`<slug>` is the brand name in lowercase: `wompland`, or `<job>womp` for an app. A project uses the brand of the app it is (an app's codebase uses its own slug); use `wompland` only for the family itself (the umbrella site, shared docs). `<name>` is the brand's `name`, exactly as written (`WompLand`, `<job>Womp`). The examples below use both placeholders.
+`<slug>` is the brand name in lowercase: `wompland`, or `<job>womp` for an app. A project uses the brand of the app it is (an app's codebase uses its own slug); use `wompland` only for the family itself (the umbrella site, shared docs). `<name>` is the brand's `name`, exactly as written (`WompLand`, `<Job>Womp`). The examples below use both placeholders.
 
 **If `public/brands/` is missing or stale**, run `npm install` (once) and `npm run brands` in this folder. It regenerates every file from `brands/*.json`. Never edit files under `public/brands/` directly.
 
@@ -175,7 +175,7 @@ btn.addEventListener('click', () => {
 sync();
 ```
 
-**The name in running text** is written exactly as the brand's `name`: camelCase: `<job>Womp`, `WompLand`. Never `<Job>womp`, `<Job>Womp`, `<job> womp`.
+**The name in running text** is written exactly as the brand's `name`: two capitalized words run together, `<Job>Womp` and `WompLand`. Never `<job>Womp`, `<Job>womp`, `<Job> Womp`.
 
 ## 4. Rules
 

@@ -39,7 +39,7 @@ const master = brands.find((b) => b.role === 'master');
 const subs = brands.filter((b) => b.role !== 'master');
 const usedBy = (id) => brands.filter((b) => b.color === id).map((b) => b.name);
 
-const SUMMARY = `WompLand is a family of small, self-hosted publishing apps. The master brand is WompLand; each app is a "Womp" named \`<job>Womp\`. Every brand is an icon built from three modules (a square cell, a quarter ring and a filled quarter circle) on a 7 × 7 field inside a 9 × 9 tile, on one color from a shared palette, beside its name in Archivo 600.`;
+const SUMMARY = `WompLand is a family of small, self-hosted publishing apps. The master brand is WompLand; each app is a "Womp" named \`<Job>Womp\`. Every brand is an icon built from three modules (a square cell, a quarter ring and a filled quarter circle) on a 7 × 7 field inside a 9 × 9 tile, on one color from a shared palette, beside its name in Archivo 600.`;
 
 // ---------- Pages ----------
 
@@ -113,7 +113,7 @@ A lockup is the tile plus the name in Archivo 600, measured in modules of the ti
 
 - **Horizontal**: the name starts ${LOCKUP.gapU}u from the tile; its caps are ${LOCKUP.capU}u tall and centred on the tile.
 - **Stacked**: the tile is centred over the name, ${LOCKUP.stackGapU}u from the tile to the cap top.
-- Tracking ${LOCKUP.tracking}em. Names are camelCase as written (\`<job>\` + Womp), and outlined in every logo file, so no file depends on the font.
+- Tracking ${LOCKUP.tracking}em. Names are two capitalized words run together (\`<Job>\` + Womp), and outlined in every logo file, so no file depends on the font.
 - The tile never changes between grounds; only the name switches from ink (light grounds) to paper (dark grounds, the \`-reverse\` files).
 - **Clear space**: ${CLEAR_U}u on every side.
 - **Minimum sizes**:

@@ -1,5 +1,7 @@
 // One <dialog> for every confirmation. ask() resolves with { value, text } where value is the chosen action
 // ('cancel' on Esc). With `input`, a job-word field is shown and checked before a non-cancel action closes it.
+import { JOB_WORD, subName } from '../../brand/schema.js';
+
 const $ = (id) => document.getElementById(id);
 
 export function ask({ title, body, actions, input }) {
@@ -11,7 +13,7 @@ export function ask({ title, body, actions, input }) {
   const err = $('dlg-job-error');
   $('dlg-input').hidden = !input;
   err.hidden = true;
-  const showPreview = () => ($('dlg-preview').textContent = `${field.value || '…'}Womp`);
+  const showPreview = () => ($('dlg-preview').textContent = JOB_WORD.test(field.value) ? subName(field.value) : '…Womp');
   if (input) {
     field.value = input.initial ?? '';
     field.oninput = () => {

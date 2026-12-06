@@ -1,13 +1,13 @@
 # WompLand brand guide
 
-> WompLand is a family of small, self-hosted publishing apps. The master brand is WompLand; each app is a "Womp" named `<job>Womp`. Every brand is an icon built from three modules (a square cell, a quarter ring and a filled quarter circle) on a 7 × 7 field inside a 9 × 9 tile, on one color from a shared palette, beside its name in Archivo 600.
+> WompLand is a family of small, self-hosted publishing apps. The master brand is WompLand; each app is a "Womp" named `<Job>Womp`. Every brand is an icon built from three modules (a square cell, a quarter ring and a filled quarter circle) on a 7 × 7 field inside a 9 × 9 tile, on one color from a shared palette, beside its name in Archivo 600.
 
 Every logo, icon and theme below is generated from each brand's data. Use the files as they are, pick the reverse logo for dark grounds, and take colors only from the brand's theme. Never invent a logo, color or theme for a Womp that is not listed here.
 
 ## Brands
 
 - [WompLand](https://brand.wompland.com/brands/wompland/guide.md): master brand, Rose field, pale glyph. Logo files, colors, DaisyUI themes, contrast checks and install snippets.
-- [tubeWomp](https://brand.wompland.com/brands/tubewomp/guide.md): Womp, Teal field, pale glyph. Logo files, colors, DaisyUI themes, contrast checks and install snippets.
+- [TubeWomp](https://brand.wompland.com/brands/tubewomp/guide.md): Womp, Teal field, pale glyph. Logo files, colors, DaisyUI themes, contrast checks and install snippets.
 
 ## Guides
 

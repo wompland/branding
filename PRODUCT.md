@@ -16,7 +16,7 @@ Primary: indie writers and hobbyists running personal blogs, digital gardens, an
 
 ## Product Purpose
 
-WompLand is a family of small CMS/publishing apps. Each app ("Womp") does one publishing job and is named for it: `<job>Womp`. This repository is the WompLand branding toolkit. The chosen identity is Modular: every brand's mark is a glyph built from module shapes (cells, quarter rings, filled quarter circles) on a palette-colored tile, beside its name in Archivo 600. The toolkit manages the master WompLand brand and creates and customizes sub-brands. Rejected directions (Seed Packet, Webring, Letterpress, the original module-alphabet wordmark) are kept in archive/.
+WompLand is a family of small CMS/publishing apps. Each app ("Womp") does one publishing job and is named for it: `<Job>Womp`, as in TubeWomp. This repository is the WompLand branding toolkit. The chosen identity is Modular: every brand's mark is a glyph built from module shapes (cells, quarter rings, filled quarter circles) on a palette-colored tile, beside its name in Archivo 600. The toolkit manages the master WompLand brand and creates and customizes sub-brands. Rejected directions (Seed Packet, Webring, Letterpress, the original module-alphabet wordmark) are kept in archive/.
 
 ## Positioning
 
@@ -28,13 +28,13 @@ Three claims, roughly equal weight:
 ## Capabilities and Constraints
 
 - The sub-brand system must scale to future Womps without new design work per app (a rule, not a one-off).
-- Names are camelCase: WompLand for the master, `<job>Womp` for sub-brands.
+- Names are two capitalized words run together: WompLand for the master, `<Job>Womp` for sub-brands.
 - Brand colors come from one curated palette of equal visual weight; each works on light and dark pages, and the glyph is the color's pale or deep partner.
 - Tone is restrained and precise; the user rejected gimmicky directions.
 
 ## Brand Commitments
 
-- Names: WompLand (master); each app is `<job>Womp`.
+- Names: WompLand (master); each app is `<Job>Womp`.
 - Must not resemble existing CMS/site-builder branding, especially WordPress, Shopify, Wix, Squarespace (also avoid Ghost, Medium, Notion, Webflow, Substack look-alikes).
 
 ## Evidence on Hand

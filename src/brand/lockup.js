@@ -1,7 +1,7 @@
 // Horizontal and stacked lockups: the tile plus the name in Archivo 600, outlined. Isomorphic.
 //
 // Lockup spec, in modules (u = 1/9 of the tile):
-//   name cap height 5u; tracking -0.01em; camelCase as written
+//   name cap height 5u; tracking -0.01em; as written
 //   horizontal: the name starts 3u right of the tile; caps centred on the tile (cap top 2u, baseline 7u)
 //   stacked: tile centred over the name; 2u from the tile bottom to the cap top
 // The tile never changes between grounds; only the name switches from ink (light grounds) to paper (reverse, dark grounds).

@@ -890,7 +890,7 @@
     "typographyMeta": {
       "wordmark": {
         "displayName": "Wordmark",
-        "purpose": "Names in lockups: Archivo 600 camelCase, cap height 5u, -0.01em, outlined."
+        "purpose": "Names in lockups: Archivo 600 as written, cap height 5u, -0.01em, outlined."
       },
       "display": {
         "displayName": "Display",
@@ -1128,7 +1128,7 @@
   ],
   "narrative": {
     "northStar": "The construction manual",
-    "overview": "WompLand has one identity, Modular, and this repo is the toolkit that produces it. Every brand is a glyph built from three module shapes on a 7 by 7 field, set inside a 9 by 9 tile filled with one palette color, beside its name in Archivo 600. The master is WompLand; every sub-brand is `<job>Womp`. Brands live as JSON in `brands/`; a build turns each one into logo files, icons and a DaisyUI light and dark theme, and the toolkit pages (home, editor, brand guide, system guide) draw every logo at runtime from that same data.\n\nThe toolkit UI speaks the same language as the marks: ink on white or paper on graphite, 2px ink rules, square corners, no shadows, Archivo on a strict seven-step scale, and a faint construction grid behind the page. It reads like a well-made specification sheet: everything measured, nothing decorative. Earlier candidate identities (Seed Packet, Webring, Letterpress) and the retired module-alphabet sheet are kept in `archive/`, outside the build.",
+    "overview": "WompLand has one identity, Modular, and this repo is the toolkit that produces it. Every brand is a glyph built from three module shapes on a 7 by 7 field, set inside a 9 by 9 tile filled with one palette color, beside its name in Archivo 600. The master is WompLand; every sub-brand is `<Job>Womp`. Brands live as JSON in `brands/`; a build turns each one into logo files, icons and a DaisyUI light and dark theme, and the toolkit pages (home, editor, brand guide, system guide) draw every logo at runtime from that same data.\n\nThe toolkit UI speaks the same language as the marks: ink on white or paper on graphite, 2px ink rules, square corners, no shadows, Archivo on a strict seven-step scale, and a faint construction grid behind the page. It reads like a well-made specification sheet: everything measured, nothing decorative. Earlier candidate identities (Seed Packet, Webring, Letterpress) and the retired module-alphabet sheet are kept in `archive/`, outside the build.",
     "keyCharacteristics": [
       "Brand data, not hand-drawn art: `brands/<slug>.json` validated by `src/brand/schema.js`, colors from the gated `brands/palette.json`.",
       "One isomorphic brand core (`src/brand/`: palette, schema, geometry, text, lockup, theme) shared by the Node generator, the dev save API and the browser.",
@@ -1139,12 +1139,12 @@
     "rules": [
       {
         "name": "The Schema Rule",
-        "body": "A brand file is `{ slug, name, role, color, glyph, note, shapes }` and nothing else. `role` is `master` (exactly one, named `WompLand`) or `sub` (name matches lowercase letters + `Womp`); `slug` is the lowercase name; `color` is a palette id; `glyph` is `pale` or `deep`. Shapes sit on the 7 by 7 field (x, y 0 to 6, origin top-left, y down):",
+        "body": "A brand file is `{ slug, name, role, color, glyph, note, shapes }` and nothing else. `role` is `master` (exactly one, named `WompLand`) or `sub` (name is a capitalized job word + `Womp`, as in `TubeWomp`); `slug` is the lowercase name; `color` is a palette id; `glyph` is `pale` or `deep`. Shapes sit on the 7 by 7 field (x, y 0 to 6, origin top-left, y down):",
         "section": "Overview / Brand data"
       },
       {
         "name": "The Lockup Rule",
-        "body": "A lockup is the tile plus the name in Archivo 600, camelCase as written, tracked -0.01em, outlined to paths so no file depends on the font. In modules (u = 1/9 of the tile): the name's cap height is 5u. Horizontal: the name starts 3u right of the tile with its caps centred on the tile (cap top 2u, baseline 7u). Stacked: the tile is centred over the name with 2u from the tile bottom to the cap top. The tile never changes between grounds; only the name switches from ink (#141414) to paper (#EEECE6) in the reverse files.",
+        "body": "A lockup is the tile plus the name in Archivo 600, as written (two capitalized words run together), tracked -0.01em, outlined to paths so no file depends on the font. In modules (u = 1/9 of the tile): the name's cap height is 5u. Horizontal: the name starts 3u right of the tile with its caps centred on the tile (cap top 2u, baseline 7u). Stacked: the tile is centred over the name with 2u from the tile bottom to the cap top. The tile never changes between grounds; only the name switches from ink (#141414) to paper (#EEECE6) in the reverse files.",
         "section": "Overview / Geometry and lockups"
       },
       {
@@ -1182,7 +1182,7 @@
       "Do change a brand by editing its glyph and color in the toolkit (or `brands/<slug>.json`) and saving; the generator rewrites the logos, icons and themes.",
       "Do build every glyph from cells, quarter rings and filled quarters inside the 7 by 7 field, one module thick.",
       "Do pick a palette color no other Womp uses, and the pale or deep glyph that reads better and stays clear of other brands' icons.",
-      "Do set every name in Archivo 600 camelCase on the lockup spec, and keep 2 modules of clear space.",
+      "Do set every name in Archivo 600, as written, on the lockup spec, and keep 2 modules of clear space.",
       "Do edit the palette only in `scripts/palette.mjs` and let `npm run palette` fail the build on any gate miss.",
       "Do show pass and fail with a word and a mark, never color alone."
     ],

@@ -22,7 +22,7 @@ It is served as static files: the server's clone at `/srv/brand.wompland.com` ru
 
 ## How it fits together
 
-- `brands/<slug>.json` is the only hand-edited brand data: `{ slug, name, role, color, glyph, note, shapes }`, nothing else. `note` says what the brand is for ("" when not written yet), edited in the editor's Brand note box. Exactly one `role: "master"` (`wompland`). Sub-brand names are `<job>Womp`, slug lowercase.
+- `brands/<slug>.json` is the only hand-edited brand data: `{ slug, name, role, color, glyph, note, shapes }`, nothing else. `note` says what the brand is for ("" when not written yet), edited in the editor's Brand note box. Exactly one `role: "master"` (`wompland`). Sub-brand names are `<Job>Womp` (TubeWomp), slug lowercase.
 - `brands/palette.json` is generated: edit `SPEC` in `scripts/palette.mjs`, then run `node scripts/palette.mjs --write`.
 - `src/brand/` is the isomorphic core (schema, palette gates, geometry, text outlining, lockups, theme tokens). The browser pages and the Node generator import the same code; keep it free of Node APIs.
 - `scripts/build-brands.mjs` writes `public/brands/<slug>/` (SVG, PNG, ICO, `daisyui-theme.css`, `brand.json`) and `public/brands/index.json`. Generated: never edit by hand.

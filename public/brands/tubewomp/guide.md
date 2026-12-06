@@ -1,4 +1,4 @@
-# tubeWomp brand guide
+# TubeWomp brand guide
 
 A Womp, part of the [WompLand family](https://brand.wompland.com/index.md). Teal field, pale glyph. Themes `wompland-tubewomp-light` and `wompland-tubewomp-dark`.
 
@@ -97,7 +97,7 @@ Save [`daisyui-theme.css`](https://brand.wompland.com/brands/tubewomp/daisyui-th
 The light theme is the default; the dark theme applies when the visitor prefers dark. Set `data-theme="wompland-tubewomp-dark"` on `<html>` to force it. Or paste the theme blocks directly:
 
 ```css
-/* tubeWomp DaisyUI themes, generated from brands/tubewomp.json. Import this file (or paste all of it) after @plugin "daisyui". */
+/* TubeWomp DaisyUI themes, generated from brands/tubewomp.json. Import this file (or paste all of it) after @plugin "daisyui". */
 
 @plugin "daisyui/theme" {
   name: "wompland-tubewomp-light";
