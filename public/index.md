@@ -9,6 +9,7 @@ Each brand's guide lists its logo files, colors, DaisyUI themes and contrast che
 | Brand | Role | Field color | Glyph | Themes |
 |---|---|---|---|---|
 | [WompLand](https://brand.wompland.com/brands/wompland/index.md) | Master brand | Rose `#C5547C` | pale | `wompland-wompland-light`, `wompland-wompland-dark` |
+| [BlogWomp](https://brand.wompland.com/brands/blogwomp/index.md) | Womp | Olive `#888500` | pale | `wompland-blogwomp-light`, `wompland-blogwomp-dark` |
 | [TubeWomp](https://brand.wompland.com/brands/tubewomp/index.md) | Womp | Teal `#00948C` | pale | `wompland-tubewomp-light`, `wompland-tubewomp-dark` |
 
 ## More

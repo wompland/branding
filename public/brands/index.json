@@ -32,6 +32,37 @@
       }
     },
     {
+      "slug": "blogwomp",
+      "name": "BlogWomp",
+      "role": "sub",
+      "color": "olive",
+      "glyph": "pale",
+      "colors": {
+        "id": "olive",
+        "name": "Olive",
+        "field": "#888500",
+        "pale": "#F0F1D6",
+        "deep": "#2C2B00",
+        "glyph": "#F0F1D6"
+      },
+      "assets": {
+        "mark": "/brands/blogwomp/mark.svg",
+        "horizontal": "/brands/blogwomp/horizontal.svg",
+        "horizontalReverse": "/brands/blogwomp/horizontal-reverse.svg",
+        "stacked": "/brands/blogwomp/stacked.svg",
+        "stackedReverse": "/brands/blogwomp/stacked-reverse.svg",
+        "favicon": "/brands/blogwomp/favicon.svg",
+        "faviconIco": "/brands/blogwomp/favicon.ico",
+        "png16": "/brands/blogwomp/icon-16.png",
+        "png32": "/brands/blogwomp/icon-32.png",
+        "appleTouch": "/brands/blogwomp/apple-touch-icon.png",
+        "png192": "/brands/blogwomp/icon-192.png",
+        "png512": "/brands/blogwomp/icon-512.png",
+        "theme": "/brands/blogwomp/daisyui-theme.css",
+        "brand": "/brands/blogwomp/brand.json"
+      }
+    },
+    {
       "slug": "tubewomp",
       "name": "TubeWomp",
       "role": "sub",

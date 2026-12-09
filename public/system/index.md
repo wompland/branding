@@ -50,6 +50,7 @@ Below 24 px, use the favicon art: a 1 px margin instead of one module, snapped t
 
 A Womp's glyph is its own mark, pictorial or abstract and unlike any other Womp's, built from the module kit inside the 7 × 7 field, set on one palette color with that color's pale or deep partner, and followed by its name in Archivo 600. No new design work per app: draw a mark no other Womp has, choose a color. The theme follows from the color.
 
+- **BlogWomp**: Olive field, pale glyph. Static site CMS for the indieweb [Guide](https://brand.wompland.com/brands/blogwomp/index.md)
 - **TubeWomp**: Teal field, pale glyph. Routes and transforms feeds: pull them in, filter, merge and reshape them, and pipe the results back out. A nod to Yahoo Pipes and the internet as a series of tubes. [Guide](https://brand.wompland.com/brands/tubewomp/index.md)
 
 ## The palette rules
@@ -69,7 +70,7 @@ Take a brand's colors from its theme, not from this table: the theme primary is 
 | Vermilion | `#CA5843` | `#FFE9E4` | `#451911` | 4.21:1 | 3.96:1 | 3.61:1 | 3.56:1 | Unused |
 | Copper | `#BE6600` | `#FFEADB` | `#411F00` | 4.13:1 | 4.04:1 | 3.55:1 | 3.58:1 | Unused |
 | Ochre | `#A37900` | `#FAEDD5` | `#362600` | 3.97:1 | 4.20:1 | 3.43:1 | 3.69:1 | Unused |
-| Olive | `#888500` | `#F0F1D6` | `#2C2B00` | 3.89:1 | 4.29:1 | 3.38:1 | 3.72:1 | Unused |
+| Olive | `#888500` | `#F0F1D6` | `#2C2B00` | 3.89:1 | 4.29:1 | 3.38:1 | 3.72:1 | BlogWomp |
 | Fern | `#43963C` | `#E2F5DF` | `#11310E` | 3.71:1 | 4.50:1 | 3.24:1 | 3.86:1 | Unused |
 | Jade | `#009867` | `#DBF6E7` | `#00321F` | 3.69:1 | 4.52:1 | 3.23:1 | 3.85:1 | Unused |
 | Teal | `#00948C` | `#D5F7F3` | `#00302D` | 3.74:1 | 4.46:1 | 3.28:1 | 3.84:1 | TubeWomp |
