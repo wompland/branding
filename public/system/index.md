@@ -50,8 +50,8 @@ Below 24 px, use the favicon art: a 1 px margin instead of one module, snapped t
 
 A Womp's glyph is its own mark, pictorial or abstract and unlike any other Womp's, built from the module kit inside the 7 × 7 field, set on one palette color with that color's pale or deep partner, and followed by its name in Archivo 600. No new design work per app: draw a mark no other Womp has, choose a color. The theme follows from the color.
 
-- **BlogWomp**: Olive field, pale glyph. Static site CMS for the indieweb [Guide](https://brand.wompland.com/brands/blogwomp/index.md)
-- **TubeWomp**: Teal field, pale glyph. Routes and transforms feeds: pull them in, filter, merge and reshape them, and pipe the results back out. A nod to Yahoo Pipes and the internet as a series of tubes. [Guide](https://brand.wompland.com/brands/tubewomp/index.md)
+- **BlogWomp**: Olive field, pale glyph. A content management system for static IndieWeb sites. [Guide](https://brand.wompland.com/brands/blogwomp/index.md)
+- **TubeWomp**: Teal field, pale glyph. Routes and transforms feeds. It pulls feeds in, filters, merges and reshapes them, and publishes the results as new feeds. The name comes from Yahoo Pipes and the old line about the internet being a series of tubes. [Guide](https://brand.wompland.com/brands/tubewomp/index.md)
 
 ## The palette rules
 

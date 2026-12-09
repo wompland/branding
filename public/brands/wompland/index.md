@@ -2,7 +2,7 @@
 
 Master brand of the WompLand family. Rose field, pale glyph. Themes `wompland-wompland-light` and `wompland-wompland-dark`.
 
-The family itself: the umbrella site, shared docs and anything that speaks for all the Womps. The icon is a Womp, a made-up little guy.
+The parent brand. Use it for the umbrella site, the shared docs and anything that covers every Womp. The icon is a Womp, a made-up little guy.
 
 Visual version: https://brand.wompland.com/brands/wompland/
 

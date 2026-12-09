@@ -4,7 +4,7 @@
   "role": "sub",
   "color": "olive",
   "glyph": "pale",
-  "note": "Static site CMS for the indieweb",
+  "note": "A content management system for static IndieWeb sites.",
   "shapes": [
     { "type": "cell", "x": 0, "y": 0 },
     { "type": "cell", "x": 1, "y": 0 },

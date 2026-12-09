@@ -2,7 +2,7 @@
 
 A Womp, part of the [WompLand family](https://brand.wompland.com/index.md). Olive field, pale glyph. Themes `wompland-blogwomp-light` and `wompland-blogwomp-dark`.
 
-Static site CMS for the indieweb
+A content management system for static IndieWeb sites.
 
 Visual version: https://brand.wompland.com/brands/blogwomp/
 
